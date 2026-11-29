@@ -27,7 +27,6 @@ document external tools and scripts with enough detail to replicate them.
 | [escritura-b2b-es](escritura-b2b-es/) | Redacta y revisa textos comerciales y técnicos B2B en español de España para dueños de pyme y decisores: ritmo asimétrico, psicología inversa, concreción con anclaje español, cero rayas largas y cero calcos de IA. |
 | [tweet-es](tweet-es/) | Redacta posts de X en español de España con voz propia. Pregunta el contexto con opciones antes de escribir y aprende sola de cada corrección, guardando borrador, versión final y qué cambió en `ejemplos/`. Cifras reales y cero rayas largas. |
 | [deepify](deepify/) | Research an idea or optimization to the best answer, with effort sized to the question: one lead and capped parallel workers, verbatim quotes checked against the raw page or code line, an audit of the code that computes the metric, critics on the shortlist and the experiment plan, then pre-registered experiments and a tuning loop. Model-agnostic. |
-| [deepify-experimental](deepify-experimental/) | Experimental deepify with hillclimb-tuned worker briefs: +2 over deepify on 3 held-out DeepResearch Bench II tasks at the same cost, inside the noise. Triggers only on "deepify experimental". |
 | [gamification-playbook](gamification-playbook/) | Design a workplace incentive or gamification programme that people notice and that lasts after prizes stop: seven evidence-graded rules, tested against no-skill baselines on held-out scenarios. |
 | [unslop-design](unslop-design/) | Design, redesign, or surgically unslop web interfaces, apps, dashboards, and charts. Merges composition-first build craft with scope-preserving audit/plan modes and bounded rendered verification; validated across 53 clean-room runs (`$deepify`). See its CREDITS.md. |
 | [file-pr](skills/file-pr/) | File a concise PR: check for an existing one, review the diff, follow title conventions, and write the body as one problem sentence + Summary (a visual) / Evidence (before → after) / Merge Danger (door + blast radius). Merges T3's `file-pr` and Matt Pocock's `pr`; see its CREDITS.md. |
@@ -49,7 +48,6 @@ npx skills add aintoniodev/autoskilling --skill tweet-es
 npx skills add aintoniodev/autoskilling --skill delegate
 npx skills add aintoniodev/autoskilling --skill file-pr
 npx skills add aintoniodev/autoskilling --skill deepify
-npx skills add aintoniodev/autoskilling --skill deepify-experimental
 npx skills add aintoniodev/autoskilling --skill gamification-playbook
 npx skills add aintoniodev/autoskilling --skill unslop-design
 ```

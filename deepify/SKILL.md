@@ -44,11 +44,10 @@ read-only mode). Workers need web search.
 
 ## 1. Research (T2/T3)
 
-Split the question into 3 to 5 non-overlapping tracks. Give each track an
-angle, a time frame and a source scope (for T3 always include one track on
-mechanisms and first-principles limits, and one on failed attempts and
-postmortems; old literature is welcome where mechanisms are old). Start one
-worker per track in parallel.
+Assign the requested subquestions to 3 to 5 distinct tracks with a time
+frame and source scope. Start one worker per track in parallel. For T3
+include mechanisms and first-principles limits on one track and failed
+attempts and postmortems on another. Use older work where relevant.
 
 **Instrument audit (T3, when local code computes the metric).** Add one more
 track that reads code, not the web: follow the metric from input to number
@@ -66,21 +65,27 @@ The lead checks the decisive points in the files before using them. Every
 hypothesis and experiment must be possible on this harness as it is, or
 include the change to the harness and its cost.
 
-Each worker gets at most 12 web searches and must, after reasoning in prose,
-end with a list of records, one per decisive claim. (Search caps here count
-search queries; opening a page a search found does not count, but stop at
-20 page fetches per worker, 10 per critic.)
+Workers have at most 12 search queries and 20 page fetches each
+(10 fetches per critic). On web tracks, use an early fetch on an allowed
+field overview, catalogue or key source's references. Map the cases and competing
+explanations it identifies to the assigned subquestions. Follow leads to
+the originals, prioritizing uncovered parts and cases that add a different
+outcome or distinguish competing explanations. Extract the specific finding
+and what it helps explain.
+
+Every worker summarizes its reasoning in prose, then gives one record per
+decisive claim.
 
 ```
 claim | verbatim quote (<= 30 words, copied exactly) | URL or path:line | primary/secondary | date | confidence
 ```
 
-then a "Gaps" list of what it could not find within budget. No looping past
-the cap. Wait for all essential tracks; run one targeted follow-up worker
-only for a gap that could change the answer.
+End with "Gaps", naming uncovered parts and the best remaining source lead
+for each, if known. Wait for all essential tracks. Use at most one targeted
+follow-up worker for a gap that could change the answer.
 
-Merge the records into `findings.md`. For T3, turn them into 4 to 10
-hypotheses: mechanism, evidence (records), known failures, expected gain,
+Merge the records by subquestion into `findings.md`. For T3, turn them into
+4 to 10 hypotheses: mechanism, evidence (records), known failures, expected gain,
 cost to test, how to measure.
 
 ## 2. Verify citations (T2/T3, and the one source in T1)
