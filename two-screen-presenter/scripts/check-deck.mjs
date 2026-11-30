@@ -130,6 +130,19 @@ if (from >= 0 && facts.steps.length > 1) {
   const shown = next.priv ? a.title : next.title;
   ok((await aud.locator("#app h1").textContent()).startsWith(shown), "a reloaded audience shows the current step");
 }
+// 4b. Two presenter tabs open, as happens in real use: one press in the audience window moves one step, not one per tab.
+if (facts.steps.length > 2) {
+  const pres2 = await ctx.newPage(); watch(pres2, "second presenter");
+  await pres2.goto(URL_ + "#presenter");
+  await pres2.locator(".p-out a").first().click();
+  const ids = facts.steps.map((s) => s.id);
+  const at = async () => ids.indexOf(await pres2.evaluate((k) => JSON.parse(localStorage.getItem(k)).stepId, facts.settings.storageKey + ":live"));
+  const before = await at();
+  await aud.bringToFront(); await aud.keyboard.press("ArrowRight"); await aud.waitForTimeout(400);
+  ok((await at()) === before + 1, "with two presenter tabs open, one → in the audience window moves one step");
+  ok(await pres.evaluate(() => document.body.classList.contains("is-benched")), "the older presenter tab says another tab is in control");
+  await pres2.close();
+}
 
 // 5. Typos fail closed.
 const dir = mkdtempSync(join(tmpdir(), "deck-check-"));
