@@ -28,13 +28,15 @@ Esqueleto mínimo, en este orden:
 1. **Detonante personal.** Qué le pasaba o le cansaba, con su historia («Después de bastante tiempo…»).
 2. **Qué hizo.** Lo que hizo él de verdad y con qué. La IA solo si la usó, nombrada sin rodeos.
 3. **Qué sale o qué aprendió.** El resultado concreto. Con cifras cuando sea medible, con antes y después.
-4. **Estado honesto.** La pega, lo que cuesta o lo que aún falta («aunque está WiP»).
+4. **Estado honesto.** La pega, lo que cuesta o lo que aún falta («aunque está WiP»). También lo que su herramienta hace peor que la otra, si él lo ve («no es tan atractiva en términos de diseño»).
 
 Recursos opcionales, solo si el tema lo pide:
 
 - Una analogía cotidiana cuando haya un concepto técnico que explicar.
 - Un contraste entre dos opciones (A frente a B) cuando las haya, cada una con su dato si es medible.
 - Un enlace, dentro de la frase o en su propia línea tras una invitación suave («Por si queréis probarla:»), nunca como llamada a la acción en imperativo.
+
+Si es un quote tweet, el post responde al tweet citado («He hecho lo mismo con la mía») y no repite lo que ya enseñan ese tweet o el vídeo adjunto: ni «con IA» si ya se ve, ni las cifras si el vídeo trae la tabla.
 
 Céntrate en el tema del post. No metas historias de otros posts salvo que sean el tema.
 
