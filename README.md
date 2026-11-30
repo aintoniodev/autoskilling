@@ -30,6 +30,7 @@ document external tools and scripts with enough detail to replicate them.
 | [gamification-playbook](gamification-playbook/) | Design a workplace incentive or gamification programme that people notice and that lasts after prizes stop: seven evidence-graded rules, tested against no-skill baselines on held-out scenarios. |
 | [unslop-design](unslop-design/) | Design, redesign, or surgically unslop web interfaces, apps, dashboards, and charts. Merges composition-first build craft with scope-preserving audit/plan modes and bounded rendered verification; validated across 53 clean-room runs (`$deepify`). See its CREDITS.md. |
 | [file-pr](skills/file-pr/) | File a concise PR: check for an existing one, review the diff, follow title conventions, and write the body as one problem sentence + Summary (a visual) / Evidence (before → after) / Merge Danger (door + blast radius). Merges T3's `file-pr` and Matt Pocock's `pr`; see its CREDITS.md. |
+| [two-screen-presenter](two-screen-presenter/) | Run a live demo, training or handover from private notes on one screen while the shared screen shows one step at a time. One local HTML file, no server: talking points, copy buttons for commands with their real output, a clock against the agenda, a decisions checklist, and a checker that proves no note leaks to the shared screen. |
 
 ## Install
 
@@ -47,6 +48,7 @@ npx skills add aintoniodev/autoskilling --skill escritura-b2b-es
 npx skills add aintoniodev/autoskilling --skill tweet-es
 npx skills add aintoniodev/autoskilling --skill delegate
 npx skills add aintoniodev/autoskilling --skill file-pr
+npx skills add aintoniodev/autoskilling --skill two-screen-presenter
 npx skills add aintoniodev/autoskilling --skill deepify
 npx skills add aintoniodev/autoskilling --skill gamification-playbook
 npx skills add aintoniodev/autoskilling --skill unslop-design

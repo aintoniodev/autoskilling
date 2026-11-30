@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Presenter</title>
+<!--
+  Two windows from one file.
+    presenter.html#presenter  your private monitor: what to say, what's next, copy buttons, clock, decisions.
+    presenter.html            the audience view for the shared monitor (the default, so a mistake is safe).
+  Open it through the launcher (open-<name>.html): macOS drops "#presenter" from a file address.
+  Press A in the presenter to open the audience window, then drag it to the shared screen.
+  Edit #deck-settings and the content of the deck template. Then run check-deck.mjs.
+  Engine from the two-screen-presenter skill.
+-->
+<style>
+:root{--bg:#fff;--fg:#1b1f24;--muted:#5f6b7a;--line:#e3e7ec;--card:#f7f9fb;--say:#eef5ff;--sayline:#2f6fdf;--see:#f3f6f3;--warn:#fff6e5;--warnline:#d48a00;--code:#0f1720;--codefg:#e6edf3;--ok:#1a7f37;--bad:#c62828;--accent:#2f6fdf}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1318;--fg:#e6e9ed;--muted:#97a3b1;--line:#262d36;--card:#161b22;--say:#13233d;--sayline:#5b9bff;--see:#13201a;--warn:#2b2110;--warnline:#e0a43a;--code:#0a0e13;--codefg:#e6edf3;--ok:#3fb950;--bad:#f85149;--accent:#5b9bff}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+code{font:0.88em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--card);padding:1px 4px;border-radius:4px}
+table{border-collapse:collapse;width:100%;margin:8px 0}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+a{color:var(--accent)}
+.btn,button{font:inherit;font-size:13px;padding:4px 9px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover,button:hover{border-color:var(--accent)}
+.run{position:relative;margin:8px 0}
+.run pre,.lines pre{background:var(--code);color:var(--codefg);padding:10px 12px;border-radius:8px;overflow:auto;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;margin:0;white-space:pre-wrap;word-break:break-word}
+.run button{position:absolute;top:6px;right:6px;font-size:12px;padding:2px 8px;border-color:#3a4450;background:#1d2530;color:#e6edf3}
+.run button.done,button.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.see{background:var(--see);border-left:4px solid var(--ok);padding:6px 12px;margin:8px 0;border-radius:0 8px 8px 0}
+.see::before{content:"YOU SHOULD SEE";display:block;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--ok)}
+.see pre{margin:2px 0 0;font:12.5px/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word}
+.lines .cap{font-size:12px;color:var(--muted);margin:10px 0 3px;display:flex;gap:8px;align-items:center}
+.lines .ln{color:#6e7a88;user-select:none;display:inline-block;min-width:3.2em}
+.file{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}
+.file .lbl{flex:1 1 240px;min-width:0}
+.file small{display:block;color:var(--muted);font:11.5px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.ask{padding:6px 0 6px 26px;position:relative;border-bottom:1px solid var(--line)}
+.ask::before{content:"?";position:absolute;left:4px;top:6px;font-weight:700;color:var(--accent)}
+.ask.done::before{content:"✓";color:var(--ok)}
+.say{background:var(--say);border-left:4px solid var(--sayline);padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0;font-size:18px;line-height:1.5}
+.say::before{content:"SAY";display:block;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--sayline)}
+.cue{background:var(--warn);border-left:4px solid var(--warnline);padding:8px 12px;margin:10px 0;border-radius:0 8px 8px 0}
+.cue::before{content:"DO";display:block;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--warnline)}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;background:var(--card);border:1px solid var(--line);color:var(--muted);margin-left:8px;vertical-align:3px;font-weight:400}
+.problems{max-width:900px;margin:40px auto;padding:20px;border:2px solid var(--bad);border-radius:10px}
+.problems h1{color:var(--bad);font-size:22px;margin:0 0 10px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:7px 14px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.show{opacity:.92}
+kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:4px;padding:0 4px}
+
+/* ---------- audience ---------- */
+html[data-role=audience] body{font-size:clamp(16px,1.55vw,25px)}
+.aud-top{position:sticky;top:0;background:var(--bg);display:flex;gap:14px;align-items:center;padding:10px 3vw;border-bottom:1px solid var(--line);font-size:.68em;color:var(--muted);z-index:2}
+.aud-top b{color:var(--fg);font-weight:600}
+.strip{display:flex;gap:4px;flex:1}
+.strip span{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.strip span.on{background:var(--accent)}
+.strip span.past{background:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.aud-main{max-width:1180px;margin:0 auto;padding:2.2vh 3vw 8vh}
+.aud-part{color:var(--muted);font-size:.8em;margin:0}
+.aud-main h1{font-size:1.75em;line-height:1.2;margin:.15em 0 .5em}
+.aud-main .run pre,.aud-main .lines pre{font-size:.72em}
+.aud-main .see pre{font-size:.68em}
+.aud-main .file{font-size:.9em}
+.aud-main .file .lbl::before{content:"📄 "}
+.title-card{min-height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 8vw}
+.title-card h1{font-size:2.6em;margin:0 0 .2em}
+.title-card p{color:var(--muted);margin:.2em 0;font-size:1.1em}
+.browse section{border-top:1px solid var(--line);padding-top:1em;margin-top:1.4em}
+.browse h2{font-size:1.3em;margin:.2em 0}
+
+/* ---------- presenter ---------- */
+html[data-role=presenter] body{height:100vh;overflow:hidden}
+.p-wrap{display:grid;grid-template:"top top top" auto "out mid rail" 1fr / 230px minmax(0,1fr) 380px;height:100vh}
+.p-top{grid-area:top;display:flex;gap:10px;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line);font-size:13px}
+.p-top .title{font-weight:600;margin-right:auto}
+.benched{display:none;background:#C53A4B;color:#fff;font-weight:700;padding:2px 10px;border-radius:6px}
+body.is-benched .benched{display:inline}
+.clock{font:600 18px ui-monospace,Menlo,monospace;min-width:64px;text-align:center}
+.pace{color:var(--muted)}
+.pace.over{color:var(--bad);font-weight:600}
+.light{display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
+.light i{width:10px;height:10px;border-radius:50%;background:var(--bad);display:inline-block}
+.light.synced i{background:var(--ok)}
+.light.waiting i,.light.browsing i{background:var(--warnline)}
+.p-out{grid-area:out;overflow:auto;border-right:1px solid var(--line);padding:10px 8px 40px 12px;font-size:13px}
+.p-out h4{margin:12px 6px 4px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.p-out a{display:block;padding:3px 8px;border-radius:6px;color:var(--fg);text-decoration:none;cursor:pointer}
+.p-out a.priv{color:var(--muted);font-style:italic}
+.p-out a.on{background:var(--say);font-weight:600}
+.p-mid{grid-area:mid;overflow:auto;padding:14px 26px 80px}
+.p-mid h1{font-size:24px;margin:2px 0 10px}
+.p-mid .partname{color:var(--muted);font-size:13px}
+.privnote{font-size:13px;background:var(--card);border:1px dashed var(--line);padding:6px 10px;border-radius:6px;color:var(--muted)}
+.p-rail{grid-area:rail;overflow:auto;border-left:1px solid var(--line);padding:12px 14px 40px;font-size:14px}
+.p-rail h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:16px 0 6px;font-weight:600}
+.next{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.next b{display:block}
+.next p{margin:4px 0;color:var(--muted);font-size:13px}
+.dq{display:grid;grid-template-columns:20px 1fr;gap:3px 6px;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}
+.dq input[type=checkbox]{margin-top:3px}
+.dq textarea{grid-column:2;width:100%;min-height:28px;font:inherit;font-size:13px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);resize:vertical}
+.dq.done label{text-decoration:line-through;color:var(--muted)}
+#notes{width:100%;min-height:120px;font:13px/1.45 ui-monospace,Menlo,monospace;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+.keys{color:var(--muted);font-size:12px;margin-top:14px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+
+<!-- ============================ CONTENT: the only place text is written ============================
+  <part id title min [private]>        part of the call. min = planned minutes. private = every step in it is yours only.
+  <step id title [tag] [private]>      one screen of the audience view. private = never shown there; the audience keeps
+                                       showing the last public step.
+  Blocks inside a step:
+    <say>          talking point                                   presenter only
+    <cue>          something to do or remember                     presenter only
+    <run>          command (write < as &lt; and & as &amp;)        both; Copy button for you
+    <see>          what it should print                            both
+    <code-lines file from to>  lines of a file in the excerpts repo at excerpts.sha (fill-excerpts.py writes them; check-deck.mjs proves them)
+    <file path [app] [sheet] [dir]>label</file>   both; you get Copy tab / Show / Copy open / Copy reveal
+    <ask id>       question to settle; you get a tick and a note    both
+    p table thead tbody tr th td ul ol li code b i em strong a details summary img h3 h4 br span kbd small
+  Anything else stops the page with a list of problems, so a typo can't put a talking point on the shared screen.
+=============================================================================================================== -->
+<script type="application/json" id="deck-settings">
+{
+  "title": "Example deck",
+  "subtitle": "Walkthrough · Monday 26 October 2026",
+  "byline": "Your team",
+  "storageKey": "deck-example-2026-10-26",
+  "excerpts": { "repo": "", "sha": "", "web": "" }
+}
+</script>
+<template id="deck">
+
+<part id="p0" title="Before the call" min="0" private>
+  <step id="p0-setup" title="Set up the screens">
+    <cue>Share the screen with the audience window and the demo terminal. Keep this window on your own screen.</cue>
+    <run>source {{DEMO_ENV_SOURCE}}</run>
+  </step>
+</part>
+
+<part id="p1" title="What this is" min="3">
+  <step id="p1-intro" title="The process in one picture">
+    <say>One or two sentences you say out loud. The audience never sees this.</say>
+    <table>
+      <tr><th>Input</th><th>Where it ends up</th></tr>
+      <tr><td>File A</td><td>Table A</td></tr>
+    </table>
+  </step>
+</part>
+
+<part id="p2" title="Live demo" min="5">
+  <step id="p2-run" title="Run the first command" tag="~5 s">
+    <run>echo "hello"</run>
+    <see>hello</see>
+    <file path="/Users/you/Documents/example.xlsx" app="Microsoft Excel" sheet="Sheet1">The workbook it reads</file>
+    <say>What this step proves.</say>
+  </step>
+  <step id="p2-questions" title="Questions to settle">
+    <ask id="owner">Who owns this from now on?</ask>
+  </step>
+</part>
+</template>
+
+<script>
+(() => {
+"use strict";
+const SETTINGS = JSON.parse(document.getElementById("deck-settings").textContent);
+const KEY = SETTINGS.storageKey;           // your ticks, notes and clock. The audience never reads it.
+const LIVE = KEY + ":live";                 // presenter -> audience: {v, rev, stepId, ver, at}
+const ACK = KEY + ":ack";                   // audience -> presenter: {v, rev, at}
+const NAV = KEY + ":nav";                   // audience -> presenter: {v, rev, by}
+const OWN = KEY + ":owner";                 // the one presenter tab that answers the audience: {v, rev: tabId, at}
+/** The one visibility table. Nothing else decides who sees a block. */
+const SEES = { say: ["presenter"], cue: ["presenter"], html: ["presenter", "audience"], run: ["presenter", "audience"],
+  see: ["presenter", "audience"], file: ["presenter", "audience"], ask: ["presenter", "audience"], lines: ["presenter", "audience"] };
+const ALLOWED_HTML = new Set("p table thead tbody tr th td ul ol li code b i em strong a details summary img h3 h4 br span kbd small".split(" "));
+const VIEWABLE = /\.(md|txt|log|html|json|png)$/i;
+/** Attributes each tag may carry. A misspelled one, such as "privat" on a step, stops the page instead of being ignored. */
+const ATTRS = { part: "id title min private", step: "id title tag private", file: "path app sheet dir", "code-lines": "file from to", ask: "id",
+  a: "href target class", img: "src alt", td: "class colspan", th: "class colspan", "*": "class" };
+const SAFE_URL = /^(https?:|file:|mailto:|#|[^:]*$)/i;   // a scheme other than these (javascript:, data:) stops the page
+const urlProblems = (el, where) => ["href", "src"].filter((a) => el.hasAttribute(a) && !SAFE_URL.test(el.getAttribute(a).trim()))
+  .map((a) => `${where}: <${el.localName}> ${a} uses a scheme that isn't allowed`);
+const attrProblems = (el, where) => [...urlProblems(el, where), ...[...el.attributes].map((a) => a.name)
+  .filter((n) => !(ATTRS[el.localName] || ATTRS["*"]).split(" ").includes(n))
+  .map((n) => `${where}: <${el.localName}> has an unknown attribute "${n}"`)];
+
+const HANDOUT = document.documentElement.hasAttribute("data-handout");
+const ROLE = !HANDOUT && location.hash === "#presenter" ? "presenter" : "audience";
+document.documentElement.dataset.role = ROLE;
+const tpl = document.getElementById("deck");
+const EX = SETTINGS.excerpts || {};
+document.title = SETTINGS.title;
+const app = document.getElementById("app");
+const VER = fnv1a(tpl.innerHTML);
+
+// ---------- small helpers ----------
+function fnv1a(s) { let x = 0x811c9dc5; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 0x01000193); } return (x >>> 0).toString(16); }
+function h(tag, props = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (v == null || v === false) continue;
+    if (k === "class") e.className = v; else if (k === "html") e.innerHTML = v; else if (k === "text") e.textContent = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of kids.flat(Infinity)) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(String(c)));
+  return e;
+}
+const toastEl = document.getElementById("toast");
+function toast(m) { toastEl.textContent = m; toastEl.classList.add("show"); clearTimeout(toastEl._h); toastEl._h = setTimeout(() => toastEl.classList.remove("show"), 1400); }
+async function copy(text, btn) {
+  try { await navigator.clipboard.writeText(text); }
+  catch { const ta = h("textarea"); ta.value = text; document.body.append(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+  toast("Copied");
+  if (btn) { const o = btn.textContent; btn.textContent = "Copied"; btn.classList.add("done"); setTimeout(() => { btn.textContent = o; btn.classList.remove("done"); }, 1100); }
+}
+const shq = (p) => '"' + p.replace(/(["\\$`])/g, "\\$1") + '"';
+const fileUrl = (p) => "file://" + p.split("/").map(encodeURIComponent).join("/");
+function fileCommands(f) {
+  return {
+    open: f.isDir ? "open " + shq(f.path) : "open " + (f.app ? "-a " + shq(f.app) + " " : "") + shq(f.path),
+    reveal: "open -R " + shq(f.path),
+    tab: f.sheet && f.app === "Microsoft Excel"
+      ? `osascript -e 'on run argv' -e 'set f to POSIX file (item 1 of argv)' -e 'tell application "Microsoft Excel"' -e 'activate' -e 'open f' -e 'activate object worksheet (item 2 of argv) of active workbook' -e 'end tell' -e 'end run' ${shq(f.path)} ${shq(f.sheet)}`
+      : null,
+    view: !f.isDir && VIEWABLE.test(f.path) ? fileUrl(f.path) : null,
+  };
+}
+const linesUrl = (b) => EX.web ? EX.web.replace("{sha}", EX.sha).replace("{file}", b.file).replace("{from}", b.from).replace("{to}", b.to) : null;
+const showShared = (url) => window.open(url, KEY + "-viewer", "popup,width=1200,height=860");
+
+// ---------- the deck: parsed once, fails closed ----------
+class DeckError extends Error { constructor(problems) { super(problems.join("\n")); this.problems = problems; } }
+function trimBlock(s) { return s.replace(/^\s*\n/, "").replace(/\s+$/, ""); }
+function parseDeck(t) {
+  const problems = [], parts = [], steps = [], files = [], asks = [], ids = new Set();
+  const uniq = (id, what) => { if (!id) problems.push(`${what} has no id`); else if (ids.has(id)) problems.push(`duplicate id "${id}"`); else ids.add(id); };
+  for (const pn of t.content.children) {
+    if (pn.localName !== "part") { problems.push(`<${pn.localName}> outside a <part>`); continue; }
+    const part = { id: pn.id, title: pn.getAttribute("title") || "", minutes: Number(pn.getAttribute("min") || 0), isPrivate: pn.hasAttribute("private"), steps: [] };
+    uniq(part.id, "a <part>");
+    problems.push(...attrProblems(pn, `part ${part.id}`));
+    if (!Number.isFinite(part.minutes)) problems.push(`part ${part.id}: min is not a number`);
+    for (const sn of pn.children) {
+      if (sn.localName !== "step") { problems.push(`part ${part.id}: <${sn.localName}> outside a <step>`); continue; }
+      const step = { id: sn.id, part, title: sn.getAttribute("title") || "", tag: sn.getAttribute("tag") || "", isPrivate: part.isPrivate || sn.hasAttribute("private"), blocks: [], index: steps.length };
+      uniq(step.id, `a step in ${part.id}`);
+      problems.push(...attrProblems(sn, `step ${step.id}`));
+      if (!step.title) problems.push(`step ${step.id}: no title`);
+      for (const el of sn.children) {
+        const k = el.localName, where = `step ${step.id}, <${k}>`;
+        for (const d of el.querySelectorAll("*")) if (!ALLOWED_HTML.has(d.localName)) problems.push(`${where}: <${d.localName}> is not allowed inside it`);
+        for (const d of [el, ...el.querySelectorAll("*")]) problems.push(...attrProblems(d, `step ${step.id}`));
+        if (k === "say" || k === "cue") step.blocks.push({ kind: k, html: el.innerHTML.trim() });
+        else if (k === "run" || k === "see") {
+          if (el.children.length) problems.push(`${where} holds markup: write < as &lt;`);
+          const text = trimBlock(el.textContent);
+          if (!text) problems.push(`${where} is empty`);
+          step.blocks.push(k === "run" ? { kind: "run", cmd: text } : { kind: "see", text });
+        } else if (k === "code-lines") {
+          const file = el.getAttribute("file") || "", from = Number(el.getAttribute("from")), to = Number(el.getAttribute("to")), text = el.textContent.replace(/^\n/, "").replace(/\n$/, "");
+          if (!file) problems.push(`${where}: needs file="path in the excerpts repo"`);
+          if (!(from > 0 && to >= from)) problems.push(`${where}: from and to must be line numbers`);
+          else if (text.split("\n").length !== to - from + 1) problems.push(`${where}: holds ${text.split("\n").length} lines, not ${to - from + 1}`);
+          step.blocks.push({ kind: "lines", file, from, to, text });
+        } else if (k === "file") {
+          const f = { kind: "file", label: el.innerHTML.trim(), path: el.getAttribute("path") || "", app: el.getAttribute("app") || "", sheet: el.getAttribute("sheet") || "", isDir: el.hasAttribute("dir") };
+          if (!f.path.startsWith("/")) problems.push(`${where}: path must be absolute`);
+          step.blocks.push(f);
+          if (!step.isPrivate && !files.some((x) => x.path === f.path)) files.push(f);
+        } else if (k === "ask") {
+          uniq(el.id, `an <ask> in ${step.id}`);
+          const a = { kind: "ask", id: el.id, html: el.innerHTML.trim() };
+          step.blocks.push(a); asks.push(a);
+        } else if (ALLOWED_HTML.has(k)) step.blocks.push({ kind: "html", html: el.outerHTML });
+        else problems.push(`step ${step.id}: unknown <${k}>`);
+      }
+      part.steps.push(step); steps.push(step);
+    }
+    parts.push(part);
+  }
+  if (!steps.some((s) => !s.isPrivate)) problems.push("no public step");
+  if (problems.length) throw new DeckError(problems);
+  return { parts, steps, files, asks, byId: new Map(steps.map((s) => [s.id, s])) };
+}
+/** The step the audience shows while you are on stepId: that step if public, else the nearest public step before it. */
+function audienceStepFor(deck, stepId) {
+  const s = deck.byId.get(stepId);
+  for (let i = s ? s.index : -1; i >= 0; i--) if (!deck.steps[i].isPrivate) return deck.steps[i];
+  return null;
+}
+/** Strips what the audience must not see, by SEES. */
+function toAudience(step) { return step && !step.isPrivate ? { ...step, blocks: step.blocks.filter((b) => SEES[b.kind].includes("audience")) } : null; }
+
+// ---------- sync: whole snapshots in localStorage, one writer per key ----------
+function read(k) { try { const v = JSON.parse(localStorage.getItem(k)); return v && v.v === 1 ? v : null; } catch { return null; } }
+function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } }
+/** Calls on(snapshot) now and whenever the stored snapshot changes. A late or reloaded window is current at once. */
+function subscribe(k, on, skipCurrent = false) {
+  let last = skipCurrent ? read(k)?.rev : undefined;
+  const check = () => { const v = read(k); if (v && v.rev !== last) { last = v.rev; on(v); } };
+  if (!skipCurrent) check();
+  addEventListener("storage", (e) => { if (e.key === k) check(); });
+  addEventListener("focus", check);
+  document.addEventListener("visibilitychange", check);
+}
+
+// ---------- rendering blocks ----------
+function renderBlock(b, role, priv) {
+  const P = role === "presenter";
+  switch (b.kind) {
+    case "say": return h("div", { class: "say", html: b.html });
+    case "cue": return h("div", { class: "cue", html: b.html });
+    case "html": return h("div", { html: b.html });
+    case "run": {
+      const box = h("div", { class: "run" }, h("pre", { text: b.cmd }));
+      if (P) box.append(h("button", { onclick: (e) => copy(b.cmd, e.target) }, "Copy"));
+      return box;
+    }
+    case "see": return h("div", { class: "see" }, h("pre", { text: b.text }));
+    case "lines": {
+      const pre = h("pre");
+      b.text.split("\n").forEach((line, i) => pre.append(h("span", { class: "ln", text: String(b.from + i) }), line + "\n"));
+      return h("div", { class: "lines" },
+        h("div", { class: "cap" }, `${b.file}, lines ${b.from}–${b.to}`,
+          P && linesUrl(b) && h("button", { onclick: () => showShared(linesUrl(b)) }, "Show online")),
+        pre);
+    }
+    case "file": {
+      if (!P) return h("div", { class: "file" }, h("div", { class: "lbl", html: b.label }, b.sheet && h("small", { text: "tab: " + b.sheet })));
+      const c = fileCommands(b);
+      return h("div", { class: "file" },
+        h("div", { class: "lbl", html: b.label }, h("small", { text: b.path.replace(/^\/Users\/[^/]+/, "~") + (b.sheet ? "  ·  tab " + b.sheet : "") })),
+        c.tab && h("button", { onclick: (e) => copy(c.tab, e.target), title: "Paste in your private terminal: Excel opens this tab" }, "Copy tab"),
+        c.view && h("button", { onclick: () => showShared(c.view), title: "Opens in the viewer window on the shared screen" }, "Show"),
+        h("button", { onclick: (e) => copy(c.open, e.target) }, "Copy open"),
+        h("button", { onclick: (e) => copy(c.reveal, e.target) }, "Copy reveal"));
+    }
+    case "ask": return h("div", { class: "ask" + (P && priv?.q[b.id]?.done ? " done" : ""), html: b.html });
+  }
+  throw new Error("unknown block " + b.kind);
+}
+
+// ---------- audience ----------
+function bootAudience(deck) {
+  const publicParts = deck.parts.filter((p) => !p.isPrivate);
+  const browse = () => HANDOUT || sessionStorage.getItem(KEY + "-browse") === "1";
+  let live = null;
+  function frame(step) {
+    const ps = step.part.steps.filter((s) => !s.isPrivate);
+    return [
+      h("p", { class: "aud-part" }, `${step.part.title} · ${ps.indexOf(step) + 1} of ${ps.length}`),
+      h("h1", {}, step.title, step.tag && h("span", { class: "tag", text: step.tag })),
+      toAudience(step).blocks.map((b) => renderBlock(b, "audience")),
+    ];
+  }
+  function render() {
+    const step = live ? audienceStepFor(deck, live.stepId) : null;
+    const top = h("div", { class: "aud-top" }, h("b", {}, SETTINGS.title),
+      h("div", { class: "strip" }, publicParts.map((p) => {
+        const cur = step && p === step.part, past = step && publicParts.indexOf(p) < publicParts.indexOf(step.part);
+        return h("span", { class: cur ? "on" : past ? "past" : "", title: p.title });
+      })),
+      !HANDOUT && h("button", { onclick: () => { sessionStorage.setItem(KEY + "-browse", browse() ? "0" : "1"); render(); beat(); } }, browse() ? "Follow presenter" : "Browse all"));
+    let main;
+    if (browse()) {
+      main = h("div", { class: "aud-main browse" }, publicParts.map((p) => h("section", {}, h("h2", { text: p.title }),
+        p.steps.filter((s) => !s.isPrivate).map((s) => h("div", {}, h("h3", {}, s.title), toAudience(s).blocks.map((b) => renderBlock(b, "audience")))))));
+    } else if (!step) {
+      main = h("div", { class: "title-card" }, h("h1", {}, SETTINGS.title), SETTINGS.subtitle && h("p", {}, SETTINGS.subtitle), SETTINGS.byline && h("p", {}, SETTINGS.byline));
+    } else main = h("div", { class: "aud-main" }, frame(step));
+    app.replaceChildren(top, main);
+    scrollTo(0, 0);
+  }
+  if (!HANDOUT) {
+    subscribe(LIVE, (l) => {
+      if (l.ver !== VER && sessionStorage.getItem(KEY + "-reloaded") !== l.ver) { sessionStorage.setItem(KEY + "-reloaded", l.ver); location.reload(); return; }
+      live = l; render(); beat();
+    });
+    addEventListener("keydown", (e) => {
+      const by = { ArrowRight: 1, " ": 1, ArrowLeft: -1 }[e.key];
+      if (by) { e.preventDefault(); write(NAV, { v: 1, rev: Date.now() + ":" + Math.random(), by }); }
+    });
+  }
+  if (!live) render();
+  // Heartbeat: what this window shows, so the presenter's light never claims a sync it doesn't have.
+  function beat(mode) { if (!HANDOUT) write(ACK, { v: 1, rev: live?.rev ?? null, at: Date.now(), mode: mode || (browse() ? "browse" : "follow") }); }
+  if (!HANDOUT) { beat(); setInterval(() => beat(), 1000); addEventListener("pagehide", () => beat("closed")); }
+}
+
+// ---------- presenter ----------
+function bootPresenter(deck) {
+  const priv = Object.assign({ q: {}, notes: "" }, JSON.parse(localStorage.getItem(KEY) || "{}"));
+  if (typeof priv.clock !== "object" || !priv.clock) priv.clock = { acc: Number(priv.clock) || 0, since: null };
+  const savePriv = () => localStorage.setItem(KEY, JSON.stringify(priv));
+  let cur = null;
+
+  const clockEl = h("span", { class: "clock", title: "T to start or pause. Double-click to reset." });
+  const paceEl = h("span", { class: "pace" });
+  const lightEl = h("span", { class: "light" }, h("i"), h("span", { text: "Audience: not open" }));
+  const countEl = h("span", { class: "pace" });
+  // Only the tab that last loaded, got focus or moved answers arrows pressed in the audience window. Two answering tabs made one press jump twice.
+  const ME = Math.random().toString(36).slice(2);
+  const claim = () => { write(OWN, { v: 1, rev: ME, at: Date.now() }); document.body.classList.remove("is-benched"); };
+  claim();
+  addEventListener("focus", claim);
+  const top = h("div", { class: "p-top" }, h("span", { class: "title" }, SETTINGS.title + " · presenter"),
+    h("span", { class: "benched", text: "Another presenter tab is in control. Close this one." }), countEl, paceEl,
+    h("button", { onclick: () => toggleClock() }, "Clock"), clockEl, lightEl,
+    h("button", { onclick: () => openAudience(), title: "A" }, "Open audience window"),
+    h("button", { onclick: () => saveHandout() }, "Save handout"),
+    h("button", { onclick: () => resetForCall(), title: "Clears the step, ticks, notes and clock left by a rehearsal" }, "Reset for the call"));
+  clockEl.addEventListener("dblclick", () => { priv.clock = { acc: 0, since: null }; savePriv(); tick(); });
+  const out = h("nav", { class: "p-out" });
+  const mid = h("main", { class: "p-mid" });
+  const nextEl = h("div", { class: "next" });
+  const audEl = h("div", { class: "privnote" });
+  const notes = h("textarea", { id: "notes", placeholder: "Decisions, owners, dates..." });
+  notes.value = priv.notes || "";
+  notes.addEventListener("input", () => { priv.notes = notes.value; savePriv(); });
+  const decisions = h("div", {}, deck.asks.map((a) => {
+    const s = priv.q[a.id] || {};
+    const cb = h("input", { type: "checkbox", id: "q-" + a.id }); cb.checked = !!s.done;
+    const ta = h("textarea", { placeholder: "Answer, owner, date..." }); ta.value = s.note || "";
+    const row = h("div", { class: "dq" + (s.done ? " done" : "") }, cb, h("label", { for: "q-" + a.id, html: a.html }), ta);
+    cb.addEventListener("change", () => { priv.q[a.id] = { ...priv.q[a.id], done: cb.checked }; row.classList.toggle("done", cb.checked); savePriv(); if (cur) renderMid(cur); });
+    ta.addEventListener("input", () => { priv.q[a.id] = { ...priv.q[a.id], note: ta.value }; savePriv(); });
+    return row;
+  }));
+  const rail = h("aside", { class: "p-rail" },
+    h("h3", {}, "Next up"), nextEl,
+    h("h3", {}, "On the shared screen"), audEl,
+    h("h3", {}, "Decisions"), decisions,
+    h("h3", {}, "Notes"), notes,
+    h("p", {}, h("button", { onclick: (e) => copy(markdown(), e.target) }, "Copy decisions + notes as Markdown")),
+    h("p", { class: "keys" }, "→ / Space next · ← back · C copy first command · T clock · A audience window"));
+  app.replaceChildren(h("div", { class: "p-wrap" }, top, out, mid, rail));
+
+  // outline, derived from the deck
+  const links = new Map();
+  for (const p of deck.parts) {
+    out.append(h("h4", { text: p.title + (p.minutes ? ` · ${p.minutes} min` : "") }));
+    for (const s of p.steps) {
+      const a = h("a", { class: s.isPrivate ? "priv" : "", onclick: () => go({ stepId: s.id }) }, (s.isPrivate ? "🔒 " : "") + s.title);
+      links.set(s.id, a); out.append(a);
+    }
+  }
+  function renderMid(step) {
+    const aud = audienceStepFor(deck, step.id);
+    mid.replaceChildren(...[
+      h("div", { class: "partname", text: step.part.title }),
+      h("h1", {}, step.title, step.tag && h("span", { class: "tag", text: step.tag })),
+      step.isPrivate && h("p", { class: "privnote", text: "Private: the shared screen keeps showing " + (aud ? `"${aud.title}"` : "the title card") + "." }),
+      step.blocks.map((b) => renderBlock(b, "presenter", priv))].flat(Infinity).filter(Boolean));
+    mid.scrollTop = 0;
+  }
+  function render(live) {
+    const step = deck.byId.get(live.stepId) || deck.steps[0];
+    cur = step;
+    renderMid(step);
+    for (const [id, a] of links) a.classList.toggle("on", id === step.id);
+    links.get(step.id)?.scrollIntoView({ block: "nearest" });
+    const next = deck.steps[step.index + 1];
+    const firstSay = next?.blocks.find((b) => b.kind === "say"), firstRun = next?.blocks.find((b) => b.kind === "run");
+    const sayText = firstSay ? h("div", { html: firstSay.html }).textContent : "";
+    nextEl.replaceChildren(...(next ? [h("b", { text: next.title + (next.isPrivate ? " (private)" : "") }),
+      sayText && h("p", { text: sayText.slice(0, 170) + (sayText.length > 170 ? "…" : "") }),
+      firstRun && h("button", { onclick: (e) => copy(firstRun.cmd, e.target) }, "Copy its command")].filter(Boolean) : [h("b", { text: "End of the deck" })]));
+    const aud = audienceStepFor(deck, step.id);
+    audEl.textContent = aud ? `${aud.part.title}: ${aud.title}` : "The title card";
+    countEl.textContent = `${step.index + 1} / ${deck.steps.length}`;
+    tick();
+  }
+  function go(nav) {
+    claim();
+    const live0 = read(LIVE);
+    let idx = live0 && deck.byId.has(live0.stepId) ? deck.byId.get(live0.stepId).index : 0;
+    if (nav.stepId) idx = deck.byId.get(nav.stepId).index; else idx = Math.max(0, Math.min(deck.steps.length - 1, idx + nav.by));
+    const live = { v: 1, rev: (live0?.rev || 0) + 1, stepId: deck.steps[idx].id, ver: VER, at: Date.now() };
+    if (!write(LIVE, live)) toast("This browser blocks storage for file pages: the audience window can't follow.");
+    render(live);
+  }
+  // pacing and clock
+  function elapsed() { return priv.clock.acc + (priv.clock.since ? Date.now() - priv.clock.since : 0); }
+  function toggleClock() {
+    priv.clock = priv.clock.since ? { acc: elapsed(), since: null } : { acc: priv.clock.acc, since: Date.now() };
+    savePriv(); tick();
+  }
+  const fmt = (ms) => { const s = Math.floor(Math.abs(ms) / 1000); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); };
+  function tick() {
+    const e = elapsed();
+    clockEl.textContent = (priv.clock.since ? "" : "⏸ ") + fmt(e);
+    if (!cur || !cur.part.minutes) { paceEl.textContent = ""; paceEl.classList.remove("over"); return; }
+    let planned = 0;
+    for (const p of deck.parts) { planned += p.minutes; if (p === cur.part) break; }
+    const left = planned * 60000 - e;
+    paceEl.textContent = left >= 0 ? `${cur.part.title}: ${fmt(left)} left (plan ${planned} min)` : `${cur.part.title}: ${fmt(left)} over plan`;
+    paceEl.classList.toggle("over", left < 0);
+  }
+  function syncLight() {
+    const l = read(LIVE), a = read(ACK);
+    const alive = a && a.mode !== "closed" && Date.now() - a.at < 3000;
+    const state = !alive ? "stale" : a.mode === "browse" ? "browsing" : l && a.rev === l.rev ? "synced" : "waiting";
+    lightEl.className = "light " + state;
+    lightEl.lastChild.textContent = { synced: "Audience: in sync", waiting: "Audience: updating", browsing: "Audience: browsing, not following", stale: "Audience: not open" }[state];
+  }
+  setInterval(() => { tick(); syncLight(); }, 500);
+
+  function resetForCall() {
+    if (!confirm("Clear the current step, ticks, notes and clock, and start from step 1?")) return;
+    const rev = (read(LIVE)?.rev || 0) + 1;
+    localStorage.removeItem(KEY); localStorage.removeItem(ACK); localStorage.removeItem(NAV);
+    write(LIVE, { v: 1, rev, stepId: deck.steps[0].id, ver: VER, at: Date.now() });
+    location.reload();
+  }
+  function openAudience() { window.open(location.href.split("#")[0], KEY + "-audience", "popup,width=1280,height=820"); }
+  function markdown() {
+    const lines = [`# ${SETTINGS.title}`, SETTINGS.subtitle || "", "", "## Decisions"];
+    const text = (html) => h("div", { html }).textContent.trim();
+    for (const a of deck.asks) { const s = priv.q[a.id] || {}; lines.push(`- [${s.done ? "x" : " "}] ${text(a.html)}` + (s.note ? "\n  - " + s.note.replace(/\n/g, "\n  - ") : "")); }
+    lines.push("", "## Notes", "", priv.notes || "");
+    return lines.join("\n");
+  }
+  function saveHandout() {
+    const html = handoutHtml();
+    try {
+      const a = h("a", { href: URL.createObjectURL(new Blob([html], { type: "text/html" })), download: KEY + "-handout.html" });
+      document.body.append(a); a.click(); a.remove(); toast("Handout saved to Downloads");
+    } catch { copy(html); toast("Handout HTML copied to the clipboard"); }
+  }
+
+  addEventListener("keydown", (e) => {
+    if (/INPUT|TEXTAREA/.test(document.activeElement?.tagName || "") || e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (k === "ArrowRight" || k === " " || k === "j") { e.preventDefault(); go({ by: 1 }); }
+    else if (k === "ArrowLeft" || k === "k") { e.preventDefault(); go({ by: -1 }); }
+    else if (k === "c") { const r = cur?.blocks.find((b) => b.kind === "run"); if (r) copy(r.cmd); }
+    else if (k === "t") toggleClock();
+    else if (k === "a") openAudience();
+  });
+  subscribe(NAV, (n) => { if (read(OWN)?.rev === ME) go({ by: n.by }); }, true);
+  subscribe(OWN, (o) => document.body.classList.toggle("is-benched", o.rev !== ME));
+  subscribe(LIVE, (l) => {
+    // A tab left open on an older copy of the deck reloads instead of steering with stale step ids.
+    if (l.ver !== VER) { if (sessionStorage.getItem(KEY + "-reloaded") !== l.ver) { sessionStorage.setItem(KEY + "-reloaded", l.ver); location.reload(); } return; }
+    if (cur?.id !== l.stepId) render(l);
+  }, true);
+  const live0 = read(LIVE);
+  if (live0 && live0.ver === VER && deck.byId.has(live0.stepId)) render(live0);
+  else go({ stepId: live0 && deck.byId.has(live0.stepId) ? live0.stepId : deck.steps[0].id });
+}
+
+/** The copy for Sam and Nathan: this file with every say, cue and private step removed. It opens as "Browse all". */
+function handoutHtml() {
+  const root = document.documentElement.cloneNode(true);
+  root.setAttribute("data-handout", "");
+  root.removeAttribute("data-role");
+  root.removeAttribute("data-deck");
+  root.querySelector("#app").replaceChildren();
+  const content = root.querySelector("#deck").content;
+  content.querySelectorAll("say, cue, step[private], part[private]").forEach((n) => n.remove());
+  const walker = document.createTreeWalker(content, NodeFilter.SHOW_COMMENT), comments = [];
+  while (walker.nextNode()) comments.push(walker.currentNode);
+  comments.forEach((c) => c.remove());
+  const s = root.querySelector("#deck-settings"), json = JSON.parse(s.textContent);
+  if (json.excerpts) json.excerpts.repo = "";
+  content.querySelectorAll("file").forEach((f) => f.setAttribute("path", "/" + f.getAttribute("path").replace(/\/+$/, "").split("/").pop()));
+  s.textContent = "\n" + JSON.stringify(json, null, 2) + "\n";
+  return "<!doctype html>\n" + root.outerHTML;
+}
+window.deckHandoutHtml = handoutHtml;   // for check-deck.mjs
+
+// ---------- boot ----------
+let deck;
+try { deck = parseDeck(tpl); }
+catch (err) {
+  const problems = err.problems || [String(err)];
+  document.documentElement.dataset.deck = "error " + problems.length;
+  app.replaceChildren(h("div", { class: "problems" }, h("h1", {}, `The page has ${problems.length} problem(s) and shows nothing until they're fixed`), h("ul", {}, problems.map((p) => h("li", { text: p })))));
+  return;
+}
+document.documentElement.dataset.deck = "ok " + deck.steps.length;
+(ROLE === "presenter" ? bootPresenter : bootAudience)(deck);
+})();
+</script>
+</body>
+</html>
