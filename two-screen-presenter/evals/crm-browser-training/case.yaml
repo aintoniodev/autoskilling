@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: crm-browser-training
+expected_outcome: |
+  A presenter for a browser-only training: the four flow steps in order with what to click and say, notes that stay private, the two open questions as a checklist with room for answers, and no terminal or Excel setup.

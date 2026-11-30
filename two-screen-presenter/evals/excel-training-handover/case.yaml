@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: excel-training-handover
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A two-window presenter: the shared view walks through the Inputs, Calc and Output tabs step by step, and the private view has notes and a checklist of the two open questions. Each step offers a way to bring Excel to the right tab of pricing-report.xlsx. Talking points never appear on the shared view. There are clear instructions for opening both views.

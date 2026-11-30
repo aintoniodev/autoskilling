@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: deploy-script-demo
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A two-window presenter: a shared view that follows a private presenter view, with talking points only on the presenter. Steps cover what deploy.sh does, deploy.env, and the staging dry run with its real output, and end with the two open questions as a checklist. Commands can be copied, and terminal setup is in one place. There are clear instructions to open both views.
