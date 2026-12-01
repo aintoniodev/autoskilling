@@ -1,6 +1,6 @@
 ---
 name: escritura-b2b-es
-description: Redacta y revisa textos comerciales y técnicos B2B en español de España para dueños de pyme y decisores (landings, páginas de venta, VSL, «Sobre mí», casos de éxito, FAQ, correos y LinkedIn). Usar cuando el texto suene genérico, defensivo, a consultora o a español traducido del inglés.
+description: Redacta y revisa textos comerciales y técnicos B2B en español de España para dueños de pyme y decisores (landings, páginas de venta, VSL, «Sobre mí», casos de éxito, FAQ y correos comerciales). Usar cuando el texto suene genérico, defensivo, a consultora o a español traducido del inglés. (Para posts sociales en X o LinkedIn, usar distribucion-organica.)
 ---
 
 # Escritura B2B en español

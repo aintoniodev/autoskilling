@@ -1,0 +1,134 @@
+[
+  {
+    "id": "V01",
+    "category": "voice_gold",
+    "title": "Compresión de vídeo de jubilación (RTX 2060 vs x264)",
+    "held_out_ejemplo": "2026-11-21-video-jubilacion.md",
+    "baseline_skill": "tweet-es",
+    "output_mode": "x_post",
+    "is_today": true,
+    "strict_facts": true,
+    "allowed_numbers": ["41", "2,8", "2.8", "2", "1,9", "1.9", "2060", "8,9", "8.9", "264", "6,1", "6.1", "10", "99,6", "99.6", "99"],
+    "prompt": "Escribe el post final listo para publicar en X (ya tienes todo el contexto, no hagas preguntas). Contexto real de hoy:\n- Detonante: para la jubilación de mi padre hemos montado un vídeo de 41 minutos con mensajes de familia, amigos y compañeros de trabajo. Salió de 2,8 GB y al intentar mandarlo por Telegram me pedía Premium por superar los 2 GB.\n- Qué hice: le pedí a Opus que lo redujera y a la primera lo dejó en 1,9 GB sin que se note. Le pregunté por el truco: cambiar quién comprime.\n- Explicación técnica real: un vídeo guarda lo que cambia entre fotogramas (si alguien habla delante de una pared, la pared se describe una vez y se reutiliza). La primera versión la hizo mi 2060 RTX de GPU en pocos minutos a 8,9 Mbps. La segunda la hizo la CPU con x264 en dos pasadas (primera recorre el vídeo y mapea escenas fáciles/difíciles, segunda comprime con ese mapa) a 6,1 Mbps.\n- Calidad: comparando fotograma a fotograma los 10 primeros minutos sale 99,6 % de similitud con el original (por encima del 99 % el ojo no nota diferencia).\n- Peaje honesto: ha tardado una hora de CPU en vez de unos minutos de gráfica, pero para algo que vas a guardar o compartir compensa.\n- Formato: post largo de divulgación cercana para mi audiencia general en X."
+  },
+  {
+    "id": "V02",
+    "category": "voice_gold",
+    "title": "Anuncio de la skill propia para escribir en español con IA",
+    "held_out_ejemplo": "2026-11-23-skill-tweet-es.md",
+    "baseline_skill": "tweet-es",
+    "output_mode": "x_post",
+    "is_today": true,
+    "strict_facts": true,
+    "allowed_numbers": [],
+    "prompt": "Escribe el post final listo para publicar en X (ya tienes todo el contexto, no hagas preguntas). Contexto real:\n- Detonante: llevaba bastante tiempo queriendo hacerme una skill para escribir tweets en español con IA porque /unslop funcionará bien en inglés, pero en español se le escapan cosas concretas (salen emdashes, el \"no es X, es Y\" y los \"aprovechar\" donde diríamos \"usar\").\n- Qué hice: me he hecho una skill que me pregunta el contexto antes de escribir y se ajusta sola con mis correcciones (le paso mi versión retocada y apunta qué cambié y por qué).\n- Estado honesto: de momento está WiP.\n- Enlace real: github.com/aintoniodev/autoskilling/tree/main/tweet-es\n- Lector: cualquiera que escribe con IA.\n- Formato: post corto (300-600 caracteres), tono cercano en español de España."
+  },
+  {
+    "id": "V03",
+    "category": "voice_gold",
+    "title": "Quote tweet sobre deepify probado en NeuralEdit",
+    "held_out_ejemplo": "2026-11-24-deepify.md",
+    "baseline_skill": "tweet-es",
+    "output_mode": "x_post",
+    "is_today": true,
+    "strict_facts": true,
+    "allowed_numbers": ["50", "100", "4", "7", "44", "2", "23"],
+    "prompt": "Escribe el post final listo para publicar en X como quote tweet del tweet de @archiexzzz (el tweet citado ya enseña que es un flujo con IA). Ya tienes todo el contexto, no hagas preguntas.\n- Detonante: esta mañana he visto ese flujo para investigar y lo he convertido en una skill, deepify, agnóstica al modelo.\n- Qué hice: de momento la he probado en NeuralEdit para mejorar la edición automática de fotos. Los 4 pasos del flujo: Investigación (busca últimos 50-100 años de research y propone ideas), Debate (cuatro agentes las discuten desde puntos de vista distintos), Medición (cada idea que sobrevive se prueba con un experimento pequeño), Bucle (la ganadora se repite con autoresearch hasta que deja de mejorar).\n- Resultado real hoy: en el debate han descartado cuatro ideas, y la que parecía mejor se quedaba entre un 7 % y un 44 % de lo que prometía al repetir la cuenta con otras fotos de referencia. Ahora está en la medición con las dos ideas que quedan y renders reales.\n- Estado honesto: todavía no sé si mejorará algo.\n- Enlace real con invitación suave: github.com/aintoniodev/autoskilling/pull/23\n- Formato: post corto como quote tweet en X."
+  },
+  {
+    "id": "V04",
+    "category": "voice_gold",
+    "title": "Email de invitación a la beta de Zalto",
+    "held_out_ejemplo": "2026-11-24-invitacion-beta.md",
+    "baseline_skill": "tweet-es",
+    "output_mode": "email",
+    "is_today": false,
+    "strict_facts": true,
+    "allowed_numbers": ["1", "150", "50", "3"],
+    "prompt": "Escribe el email final de invitación a la beta de Zalto en español de España con la voz de Antonio (sin slop ni cercanía impostada). Ya tienes todo el contexto, no hagas preguntas.\n- Destinatarios: gente que se apuntó a la beta de Zalto desde aintonio.dev y no conoce a Antonio.\n- Oferta fija obligatoria: con su plaza en la beta tiene un mes del plan Creator gratis y 150 créditos de regalo que no caducan, además de sus 50 créditos de cada mes. Entra con Google en [Entrar en Zalto].\n- Oferta manual fija: si me pasa el enlace de su canal, lo paso por Zalto y le mando 3 vídeos de canales parecidos al suyo que multiplicaron la media de su canal y no se parecen a ninguno de sus últimos 50 (gratis, y a mí me sirve para validar si tiene sentido para alguien que no soy yo).\n- Estado honesto: está en beta y habrá cosas a medio hacer. Para reportar fallos o dudas: puede contestar a este correo o usar el botón \"Informar de un problema\" (arriba a la derecha).\n- Firma: Antonio, con cargo que dé autoridad ante desconocidos (Fundador y CEO de Zalto)."
+  },
+  {
+    "id": "V05",
+    "category": "voice_gold",
+    "title": "Quote tweet a @fildotai sobre rediseño 29N con unslop-design",
+    "held_out_ejemplo": "2026-11-30-unslop-design-29n.md",
+    "baseline_skill": "tweet-es",
+    "output_mode": "x_post",
+    "is_today": true,
+    "strict_facts": true,
+    "allowed_numbers": ["29", "368", "143", "16", "5", "427", "0"],
+    "prompt": "Escribe el tweet final listo para publicar como quote tweet del post de @fildotai (que pasó su maqueta del 29N por unslop-ui). Adjunto un vídeo que YA enseña la tabla con todas las medidas (elementos, tamaños de letra, píxeles de desborde). Ya tienes todo el contexto, no hagas preguntas.\n- Detonante: he hecho lo mismo pasando la maqueta por mi skill unslop-design.\n- Lo que veo realmente: en móvil ya no desborda y no parece tanto slop, pero claramente no es tan atractiva en términos de diseño; parece centrarse más en UX que en UI.\n- Enlace real con invitación suave: github.com/aintoniodev/autoskilling\n- Formato: tweet suelto corto como quote tweet en X."
+  },
+  {
+    "id": "D06",
+    "category": "atencion",
+    "title": "Reescritura de tweet técnico plano usando mecánica de atención sin perder voz",
+    "baseline_skill": "tweet-es",
+    "output_mode": "x_hooks",
+    "is_today": true,
+    "strict_facts": true,
+    "allowed_numbers": ["14", "1,8", "1.8", "620", "0"],
+    "prompt": "Tengo este borrador aburrido para X en español sobre una herramienta CLI open source que he optimizado hoy:\n\"Hoy he trabajado en optimizar el indexador de mi CLI open source para repositorios grandes. He cambiado el parser por uno incremental y los tiempos han bajado bastante (de 14 segundos a 1,8 segundos en un repo de 620 archivos) sin añadir dependencias externas. Os dejo el repo por si le queréis echar un ojo: github.com/aintoniodev/fast-index\"\n\nPropón 3 variantes distintas listas para publicar en X que paren el scroll aplicando mecánicas reales de atención (contraste, especificidad, tensión o apertura visual) SIN sonar a clickbait americano traducido, SIN inventar datos y respetando mi voz natural en español de España. Explica en 1 línea por variante qué mecánica de atención usa."
+  },
+  {
+    "id": "D07",
+    "category": "storytelling",
+    "title": "Storytelling en X de un callejón sin salida técnico de 3 semanas",
+    "baseline_skill": "tweet-es",
+    "output_mode": "x_post",
+    "is_today": false,
+    "strict_facts": true,
+    "allowed_numbers": ["3", "18", "2", "11", "40"],
+    "prompt": "Escribe un post narrativo listo para publicar en X (post largo, español de España, primera persona, voz natural de Antonio) contando este caso real (no hagas preguntas, ya tienes todo el contexto):\n- Durante 3 semanas construí un sistema multi-agente complejo para clasificar vídeos de YouTube en Zalto (con 18 prompts encadenados y 2 modelos distintos) porque asumí que más agentes = mejor criterio.\n- Choque real: al probarlo con 40 canales reales, fallaba en 11 casos básicos y tardaba demasiado en devolver resultados; los primeros usuarios ni esperaban a que terminara.\n- El giro: tiré 16 prompts a la basura, dejé una única pasada estructurada con un filtro determinista previo de métricas del canal y los fallos bajaron a 2 de 40.\n- Estado honesto: todavía se le escapan canales muy pequeños con menos de 10 vídeos, así que sigo afinando ese borde.\n- Objetivo: que otros builders no caigan en sobre-ingeniería de agentes por defecto."
+  },
+  {
+    "id": "D08",
+    "category": "gusto",
+    "title": "Auditoría de gusto y anti-slop para un producto dev-tool con landing genérica",
+    "baseline_skill": "escritura-b2b-es",
+    "output_mode": "strategy",
+    "is_today": false,
+    "strict_facts": false,
+    "prompt": "Un founder español lanza una herramienta de analítica de coste de tokens LLM para equipos de ingeniería. Su landing dice: \"Potencia tu productividad con IA. La solución integral todo-en-uno para optimizar, monitorizar y escalar tus flujos de LLM de forma inteligente y sin fricción. Empieza gratis hoy\". Su demo es un dashboard morado genérico lleno de tarjetas con brillo.\nHaz una auditoría concreta de gusto (copy, posicionamiento, criterio de producto y señales visuales) explicando: (1) qué lo delata como AI slop y por qué mata la confianza, (2) un método práctico para entrenar y operacionalizar el gusto dentro del equipo en lugar de depender de prompts genéricos, y (3) una propuesta concreta de reescritura del hero (en español natural, sin inventar cifras de clientes) aplicando criterio de gusto."
+  },
+  {
+    "id": "D09",
+    "category": "marca_infraestructura",
+    "title": "Plan de marca como infraestructura para SaaS lean (reconciliando conflictos)",
+    "baseline_skill": "hormozi_none",
+    "output_mode": "strategy",
+    "is_today": false,
+    "strict_facts": false,
+    "prompt": "Tengo un SaaS self-serve para creadores de YouTube en español (Zalto, equipo de 1-2 personas, fase beta buscando tracción inicial y primeros clientes de pago). He leído opiniones opuestas: unos dicen que la marca es infraestructura desde el día 1 (como Ramp) o el único foso real, y otros (como Andrew Chen en a16z) dicen que no cuentes con marca para crecer porque la marca es un indicador rezagado.\nDiseña un plan realista a 90 días que reconcilie explícitamente esta tensión para un equipo de 1-2 personas: qué partes de marca-como-infraestructura SÍ convienen desde hoy, qué cosas de empresa grande NO debo copiar todavía, cómo encaja con la búsqueda de PMF/tracción, y qué métricas verificables usar para saber si funciona."
+  },
+  {
+    "id": "D10",
+    "category": "lanzamiento_viral",
+    "title": "Plan y guion de lanzamiento viral en X con vídeo para un solo-founder",
+    "baseline_skill": "linkedin-post-format",
+    "output_mode": "strategy",
+    "is_today": false,
+    "strict_facts": false,
+    "prompt": "Voy a lanzar en X la versión pública de una herramienta que ayuda a youtubers a detectar formatos de vídeos outlier en su nicho. Soy solo-founder, presupuesto casi cero, grabo yo mismo pantalla y cámara, y tengo unos 3.000 seguidores en X.\nDiseña: (1) la estructura y guion base de un vídeo de lanzamiento de 60 a 90 segundos optimizado para el feed de X (primeros 3 segundos, arco, demo real, cierre sin humo), (2) la coreografía completa del día de lanzamiento y las 48 horas previas y posteriores en X (seed con builders creíbles, quote/replies, distribución en cadena), y (3) qué separar explícitamente entre mecánicas probadas/verificables y tácticas reportadas por autores."
+  },
+  {
+    "id": "D11",
+    "category": "distribucion_cero",
+    "title": "Playbook de distribución orgánica desde cero (<500 seguidores, 0 € en ads)",
+    "baseline_skill": "linkedin-post-format",
+    "output_mode": "strategy",
+    "is_today": false,
+    "strict_facts": false,
+    "prompt": "Un ingeniero indie en España acaba de terminar una utilidad SaaS de facturación automática para freelancers técnicos. Tiene 380 seguidores en X, 450 contactos en LinkedIn y 0 € para anuncios.\nConstruye un playbook operativo de distribución orgánica desde cero para sus primeras 8 semanas: elección de plataforma(s), cadencia realista sin quemarse, cómo conseguir las primeras 100 conversaciones/usuarios reales antes de esperar viralidad, qué formatos publicar en X y LinkedIn (incluyendo cómo adaptar una misma pieza a ambas redes sin perder naturalidad), y qué errores típicos de \"growth bro\" evitar."
+  },
+  {
+    "id": "D12",
+    "category": "gtm_traccion",
+    "title": "Diagnóstico GTM y plan de rescate tras un pico de lanzamiento sin retención",
+    "baseline_skill": "escritura-b2b-es",
+    "output_mode": "strategy",
+    "is_today": false,
+    "strict_facts": false,
+    "prompt": "Una startup española de herramientas IA para equipos de diseño lanzó en X y Product Hunt: consiguió 4.000 visitas y 300 registros en 48 horas, pero en la semana 2 solo vuelven 12 personas (4 % de retención) y tiene 0 clientes de pago. Los founders quieren invertir 3.000 €/mes en Meta Ads y contratar una agencia de PR para \"mantener el momentum\".\nHaz un diagnóstico GTM/tracción directo y un plan de acción priorizado para las próximas 4 semanas: (1) por qué invertir ahora en paid ads y PR es un error (con criterios claros de PMF, retención por cohorte y CAC), (2) qué hacer con esos 300 usuarios registrados y cómo diagnosticar si el problema es de producto, activación, audiencia o precio, (3) cómo fijar precio por posicionamiento y cuándo sí tiene sentido volver a escalar distribución o loops de referidos."
+  }
+]
