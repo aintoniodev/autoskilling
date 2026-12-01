@@ -120,7 +120,7 @@ plain text. Then ask where to save the thread file (always `.md`).
 
 **LinkedIn post:**
 If they say yes to LinkedIn, apply the LinkedIn section of
-**distribucion-organica** (`references/atencion-y-storytelling.md`, section 4)
+**organic-os** (`references/atencion-y-storytelling.md`, section 4)
 to the just-saved note: decide caption vs standalone, pick the strongest real
 arc, strip all markdown/Obsidian syntax into plain text (max 3,000 characters),
 and present the plain text. Then ask where to save the post file (always `.md`).

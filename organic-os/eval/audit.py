@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Deterministic audit for the distribucion-organica skill.
+"""Deterministic audit for the organic-os skill.
 
 Checks all hard invariants and bar-of-proof requirements:
 1. SKILL.md <= 80 lines.
 2. 10/10 primary sources archived in references/sources/S01..S10*.md and indexed in references/sources.md.
 3. 0 orphan citations (every [S0X] or (S0X) citation in references/*.md resolves to an archived source; every archived source S01..S10 is cited in at least one topic reference).
-4. 0 em-dashes (U+2014) anywhere in distribucion-organica/.
+4. 0 em-dashes (U+2014) anywhere in organic-os/.
 5. 0 broken relative markdown links across SKILL.md, references/*.md, references/sources/*.md, and repo README.md.
 6. 5/5 ejemplos absorbed from tweet-es/ejemplos/.
 7. Evidence-grade tagging present in every topic reference and source digest.
@@ -18,7 +18,7 @@ import re
 import sys
 from pathlib import Path
 
-SKILL_DIR = Path("/mnt/datos/Dev/autoskilling/distribucion-organica")
+SKILL_DIR = Path("/mnt/datos/Dev/autoskilling/organic-os")
 REPO_ROOT = Path("/mnt/datos/Dev/autoskilling")
 EXPECTED_SOURCES = [f"S{i:02d}" for i in range(1, 11)]
 EXPECTED_EJEMPLOS = [
@@ -90,7 +90,7 @@ def audit() -> int:
     else:
         print(f"[OK] Absorbed ejemplos: {len(EXPECTED_EJEMPLOS)}/5")
 
-    # 4. Check 0 em-dashes across ALL markdown files in distribucion-organica/
+    # 4. Check 0 em-dashes across ALL markdown files in organic-os/
     em_dash_hits: list[str] = []
     all_md = sorted(SKILL_DIR.rglob("*.md"))
     for p in all_md:
@@ -137,7 +137,7 @@ def audit() -> int:
         if not any(marker in text for marker in EVIDENCE_MARKERS):
             errors.append(f"Source digest {p.name} missing evidence-grade markers")
 
-    # 6. Check 0 broken relative markdown links inside distribucion-organica/ + README sanity
+    # 6. Check 0 broken relative markdown links inside organic-os/ + README sanity
     broken_links: list[str] = []
     for p in all_md:
         text = p.read_text(encoding="utf-8")
@@ -160,8 +160,8 @@ def audit() -> int:
     readme = REPO_ROOT / "README.md"
     if readme.exists():
         rtext = readme.read_text(encoding="utf-8")
-        if "(distribucion-organica/)" not in rtext:
-            errors.append("README.md missing link to distribucion-organica/")
+        if "(organic-os/)" not in rtext:
+            errors.append("README.md missing link to organic-os/")
         for removed in ("(tweet-es/)", "(linkedin-post-format/)", "--skill tweet-es", "--skill linkedin-post-format"):
             if removed in rtext:
                 errors.append(f"README.md still references removed skill: {removed}")
