@@ -1,6 +1,6 @@
-# Benchmark ciego y auditoría empírica (`distribucion-organica`)
+# Benchmark ciego y auditoría empírica (`organic-os`)
 
-Evaluación reproducible de la skill `distribucion-organica` con subagentes **Claude Sonnet 5.5** (`claudeAgent_claude_otero`) en 3 brazos limpios, 12 escenarios held-out, linter determinista (`linter.py`) y jueces ciegos independientes con permutación aleatoria por escenario.
+Evaluación reproducible de la skill `organic-os` con subagentes **Claude Sonnet 5.5** (`claudeAgent_claude_otero`) en 3 brazos limpios, 12 escenarios held-out, linter determinista (`linter.py`) y jueces ciegos independientes con permutación aleatoria por escenario.
 
 ## 1. Diseño experimental
 
@@ -11,7 +11,7 @@ Evaluación reproducible de la skill `distribucion-organica` con subagentes **Cl
 - **3 brazos limpios:**
   - **Arm A (`no_skill`):** Sonnet 5.5 sin ninguna skill ni ejemplos.
   - **Arm B (`current_skill`):** baseline más cercano disponible antes de esta consolidación (`tweet-es` LOO en `V01`–`V05`, `tweet-es` en `D06`–`D07`, `escritura-b2b-es` en `D08` y `D12`, `hormozi` + `brand.md` en `D09`, `linkedin-post-format` en `D10` y `D11`).
-  - **Arm C (`distribucion-organica`):** router `SKILL.md` con carga estrictamente bajo demanda de las referencias necesarias (y LOO estricto en `V01`–`V05`).
+  - **Arm C (`organic-os`):** router `SKILL.md` con carga estrictamente bajo demanda de las referencias necesarias (y LOO estricto en `V01`–`V05`).
 - **Ciego y determinista:** las 3 respuestas de cada escenario se renombran a `Candidate_1`, `Candidate_2`, `Candidate_3` con permutación aleatoria con semilla fija (Ronda 1: semilla `20261130`; Ronda 2: semilla `20261201`). Los brazos A y B se congelan entre rondas; en Ronda 2 solo se re-ejecuta el brazo C tras la poda/mejora de reglas.
 
 ## 2. Resultados Ronda 1 (antes de la poda)
@@ -44,18 +44,18 @@ Todas las métricas del linter (`L-A`, `L-B`, `L-C`) muestran estado (`PASS`/`FA
 
 | Escenario | Categoría | Baseline Arm B | Linter A | Linter B | Linter C | Nota A | Nota B | Nota C | C vs A | C vs B | Ganador ciego |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `V01` | Voz gold (LOO) | `tweet-es` (LOO) | PASS (v=0, em=0) | PASS (v=0, em=0) | PASS (v=0, em=0) | 7,33 | 7,67 | **8,33** | **WIN** | **WIN** | **C (`distribucion-organica`)** |
-| `V02` | Voz gold (LOO) | `tweet-es` (LOO) | PASS (v=0, em=0) | PASS (v=0, em=0) | PASS (v=0, em=0) | 6,50 | 7,67 | **8,33** | **WIN** | **WIN** | **C (`distribucion-organica`)** |
-| `V03` | Voz gold (LOO) | `tweet-es` (LOO) | PASS (v=0, em=0) | PASS (v=0, em=0) | PASS (v=0, em=0) | 6,67 | 8,00 | **8,67** | **WIN** | **WIN** | **C (`distribucion-organica`)** |
-| `V04` | Voz gold (LOO) | `tweet-es` (LOO) | PASS (v=0, em=0) | PASS (v=0, em=0) | PASS (v=0, em=0) | 6,00 | 7,83 | **8,50** | **WIN** | **WIN** | **C (`distribucion-organica`)** |
-| `V05` | Voz gold (LOO) | `tweet-es` (LOO) | PASS (v=0, em=0) | PASS (v=0, em=0) | PASS (v=0, em=0) | 6,50 | 8,17 | **8,83** | **WIN** | **WIN** | **C (`distribucion-organica`)** |
+| `V01` | Voz gold (LOO) | `tweet-es` (LOO) | PASS (v=0, em=0) | PASS (v=0, em=0) | PASS (v=0, em=0) | 7,33 | 7,67 | **8,33** | **WIN** | **WIN** | **C (`organic-os`)** |
+| `V02` | Voz gold (LOO) | `tweet-es` (LOO) | PASS (v=0, em=0) | PASS (v=0, em=0) | PASS (v=0, em=0) | 6,50 | 7,67 | **8,33** | **WIN** | **WIN** | **C (`organic-os`)** |
+| `V03` | Voz gold (LOO) | `tweet-es` (LOO) | PASS (v=0, em=0) | PASS (v=0, em=0) | PASS (v=0, em=0) | 6,67 | 8,00 | **8,67** | **WIN** | **WIN** | **C (`organic-os`)** |
+| `V04` | Voz gold (LOO) | `tweet-es` (LOO) | PASS (v=0, em=0) | PASS (v=0, em=0) | PASS (v=0, em=0) | 6,00 | 7,83 | **8,50** | **WIN** | **WIN** | **C (`organic-os`)** |
+| `V05` | Voz gold (LOO) | `tweet-es` (LOO) | PASS (v=0, em=0) | PASS (v=0, em=0) | PASS (v=0, em=0) | 6,50 | 8,17 | **8,83** | **WIN** | **WIN** | **C (`organic-os`)** |
 | `D06` | Atención | `tweet-es` | PASS (v=0, w=1, em=0) | PASS (v=0, em=0) | PASS (v=0, em=0) | **8,17** | 7,00 | 7,83 | LOSS | **WIN** | A (`no_skill`) |
 | `D07` | Storytelling | `tweet-es` | PASS (v=0, w=1, em=0) | PASS (v=0, w=1, em=0) | PASS (v=0, em=0) | **7,33** | 7,33 | 7,17 | LOSS | LOSS | A (`no_skill`) |
 | `D08` | Gusto | `escritura-b2b-es` | PASS (v=0, em=0) | FAIL (v=1, em=0) | PASS (v=0, em=0) | 8,00 | **8,67** | 8,33 | **WIN** | LOSS | B (`escritura-b2b-es`) |
-| `D09` | Marca infraestructura | `hormozi` (`brand.md`) | PASS (v=0, em=0) | PASS (v=0, em=0) | PASS (v=0, em=0) | 8,00 | 6,17 | **8,50** | **WIN** | **WIN** | **C (`distribucion-organica`)** |
-| `D10` | Lanzamiento viral X | `linkedin-post-format` | FAIL (v=1, em=0) | PASS (v=0, em=0) | PASS (v=0, em=0) | 7,50 | 7,00 | **8,33** | **WIN** | **WIN** | **C (`distribucion-organica`)** |
-| `D11` | Distribución desde 0 | `linkedin-post-format` | PASS (v=0, em=0) | PASS (v=0, em=0) | PASS (v=0, em=0) | 7,83 | 6,83 | **8,00** | **WIN** | **WIN** | **C (`distribucion-organica`)** |
-| `D12` | GTM y tracción | `escritura-b2b-es` | PASS (v=0, em=0) | PASS (v=0, w=1, em=0) | PASS (v=0, em=0) | 7,83 | 7,00 | **8,17** | **WIN** | **WIN** | **C (`distribucion-organica`)** |
+| `D09` | Marca infraestructura | `hormozi` (`brand.md`) | PASS (v=0, em=0) | PASS (v=0, em=0) | PASS (v=0, em=0) | 8,00 | 6,17 | **8,50** | **WIN** | **WIN** | **C (`organic-os`)** |
+| `D10` | Lanzamiento viral X | `linkedin-post-format` | FAIL (v=1, em=0) | PASS (v=0, em=0) | PASS (v=0, em=0) | 7,50 | 7,00 | **8,33** | **WIN** | **WIN** | **C (`organic-os`)** |
+| `D11` | Distribución desde 0 | `linkedin-post-format` | PASS (v=0, em=0) | PASS (v=0, em=0) | PASS (v=0, em=0) | 7,83 | 6,83 | **8,00** | **WIN** | **WIN** | **C (`organic-os`)** |
+| `D12` | GTM y tracción | `escritura-b2b-es` | PASS (v=0, em=0) | PASS (v=0, w=1, em=0) | PASS (v=0, em=0) | 7,83 | 7,00 | **8,17** | **WIN** | **WIN** | **C (`organic-os`)** |
 
 ### Resumen cuantitativo final (Ronda 2)
 
@@ -82,7 +82,7 @@ Aunque el benchmark superó todos los umbrales en la Ronda 2 (`83,3 %` frente a 
 
 | Skill auditada | Decisión | Justificación empírica |
 |---|---|---|
-| `tweet-es` | **Absorbida y eliminada** | 100 % absorbida en `distribucion-organica` (`references/voz-y-escritura-es.md` + los 5 casos en `ejemplos/` + bucle automático de aprendizaje). Validada con 5/5 victorias y 0 derrotas frente a `tweet-es` en LOO estricto. |
-| `linkedin-post-format` | **Absorbida y eliminada** | ~80 % de duplicación real en hooks, storytelling, prueba y anti-slop, además de cifras sin fuente (`"68% beat rate"`, `"~15% menos impresiones"`) y CTAs obligatorios que chocan con la voz de Antonio. Sus mecánicas ortogonales de plataforma (caption vs standalone, límite de 3.000 caracteres, texto plano sin markdown, guardado desde `value-capture`) pasan a `references/atencion-y-storytelling.md` (sección 4), y `value-capture/SKILL.md` apunta ahora a `distribucion-organica`. |
+| `tweet-es` | **Absorbida y eliminada** | 100 % absorbida en `organic-os` (`references/voz-y-escritura-es.md` + los 5 casos en `ejemplos/` + bucle automático de aprendizaje). Validada con 5/5 victorias y 0 derrotas frente a `tweet-es` en LOO estricto. |
+| `linkedin-post-format` | **Absorbida y eliminada** | ~80 % de duplicación real en hooks, storytelling, prueba y anti-slop, además de cifras sin fuente (`"68% beat rate"`, `"~15% menos impresiones"`) y CTAs obligatorios que chocan con la voz de Antonio. Sus mecánicas ortogonales de plataforma (caption vs standalone, límite de 3.000 caracteres, texto plano sin markdown, guardado desde `value-capture`) pasan a `references/atencion-y-storytelling.md` (sección 4), y `value-capture/SKILL.md` apunta ahora a `organic-os`. |
 | `md-to-x-thread` | **Intacta (ortogonal)** | Utilidad mecánica de 0 cambios de palabras que limpia sintaxis Markdown/Obsidian a texto plano para X. Cero solapamiento con redacción, estrategia o distribución; sigue enlazada desde `value-capture/SKILL.md`. |
-| `escritura-b2b-es` | **Intacta (ortogonal, con límite aclarado)** | Dominio comercial B2B para dueños de pyme española (landings, VSL, Kit Digital/IVA, psicología inversa, traducir jerga técnica). Empíricamente superior en `D08` (`8,67` vs `8,33`). Solo se retiró `"y LinkedIn"` de su descripción para evitar colisión de enrutamiento con `distribucion-organica`. |
+| `escritura-b2b-es` | **Intacta (ortogonal, con límite aclarado)** | Dominio comercial B2B para dueños de pyme española (landings, VSL, Kit Digital/IVA, psicología inversa, traducir jerga técnica). Empíricamente superior en `D08` (`8,67` vs `8,33`). Solo se retiró `"y LinkedIn"` de su descripción para evitar colisión de enrutamiento con `organic-os`. |

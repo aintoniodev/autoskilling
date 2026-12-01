@@ -1,5 +1,5 @@
 ---
-name: distribucion-organica
+name: organic-os
 description: >-
   Playbook empírico de distribución orgánica, marca, escritura en español con la
   voz de Antonio (@aintonio.dev), atención, storytelling, gusto, lanzamientos en X
