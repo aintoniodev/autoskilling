@@ -119,11 +119,11 @@ frontmatter, bold, italic, code, links, horizontal rules), and present the
 plain text. Then ask where to save the thread file (always `.md`).
 
 **LinkedIn post:**
-If they say yes to LinkedIn, apply the **linkedin-post-format** procedure to
-the just-saved note: read it, identify the strongest arc, restructure into
-Hook → Story → Proof → CTA, strip all markdown/Obsidian syntax, compress
-to 1,300–2,500 characters, and present the plain text. Then ask where to
-save the post file (always `.md`).
+If they say yes to LinkedIn, apply the LinkedIn section of
+**distribucion-organica** (`references/atencion-y-storytelling.md`, section 4)
+to the just-saved note: decide caption vs standalone, pick the strongest real
+arc, strip all markdown/Obsidian syntax into plain text (max 3,000 characters),
+and present the plain text. Then ask where to save the post file (always `.md`).
 
 If they say no or skip both, you're done.
 
