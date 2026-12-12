@@ -30,6 +30,7 @@ document external tools and scripts with enough detail to replicate them.
 | [unslop-design](unslop-design/) | Design, redesign, or surgically unslop web interfaces, apps, dashboards, and charts. Merges composition-first build craft with scope-preserving audit/plan modes and bounded rendered verification; validated across 53 clean-room runs (`$deepify`). See its CREDITS.md. |
 | [file-pr](skills/file-pr/) | File a concise PR: check for an existing one, review the diff, follow title conventions, and write the body as one problem sentence + Summary (a visual) / Evidence (before → after) / Merge Danger (door + blast radius). Merges T3's `file-pr` and Matt Pocock's `pr`; see its CREDITS.md. |
 | [two-screen-presenter](two-screen-presenter/) | Run a live demo, training or handover from private notes on one screen while the shared screen shows one step at a time. One local HTML file, no server: talking points, copy buttons for commands with their real output, a clock against the agenda, a decisions checklist, and a checker that proves no note leaks to the shared screen. |
+| [prompt-ambition](prompt-ambition/) | Write or audit a prompt for a coding agent the way Lauren Tan (@poteto) and Theo Browne (@theo) argue for: one order-of-magnitude target, the command that measures it first, permission to delete and explore, brakes, and prose turned into code. Ten plays with verbatim, dated quotes; ships its with/without eval and results in `eval/`. |
 
 ## Install
 
@@ -50,6 +51,7 @@ npx skills add aintoniodev/autoskilling --skill two-screen-presenter
 npx skills add aintoniodev/autoskilling --skill deepify
 npx skills add aintoniodev/autoskilling --skill gamification-playbook
 npx skills add aintoniodev/autoskilling --skill unslop-design
+npx skills add aintoniodev/autoskilling --skill prompt-ambition
 ```
 
 `swarmforge/` is an **Agent Plugin 1.0.0** package (not a plain skill): install it
