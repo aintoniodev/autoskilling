@@ -1,0 +1,1 @@
+Nuestro sistema, gridfc, hace dos cosas. La previsión de la víspera: hoy a las diez menos diez, las veinticuatro horas de mañana. Y el intradía: cada hora corrige las seis siguientes con lo que acaba de medirse. A eso se le llama nowcasting.

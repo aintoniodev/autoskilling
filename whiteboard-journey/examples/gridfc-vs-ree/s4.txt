@@ -1,0 +1,1 @@
+¿Usamos redes neuronales? Sí, una: un perceptrón multicapa que predice el día entero. Pero sola no gana. La mezclamos con una regresión ridge por hora, y con LightGBM: cientos de árboles de decisión que se corrigen entre sí. Por separado fallan 431, 471 y 502 megavatios. Juntos, 397. Eso es un ensemble.
