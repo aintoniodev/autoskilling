@@ -31,6 +31,7 @@ document external tools and scripts with enough detail to replicate them.
 | [file-pr](skills/file-pr/) | File a concise PR: check for an existing one, review the diff, follow title conventions, and write the body as one problem sentence + Summary (a visual) / Evidence (before → after) / Merge Danger (door + blast radius). Merges T3's `file-pr` and Matt Pocock's `pr`; see its CREDITS.md. |
 | [two-screen-presenter](two-screen-presenter/) | Run a live demo, training or handover from private notes on one screen while the shared screen shows one step at a time. One local HTML file, no server: talking points, copy buttons for commands with their real output, a clock against the agenda, a decisions checklist, and a checker that proves no note leaks to the shared screen. |
 | [prompt-ambition](prompt-ambition/) | Write or audit a prompt for a coding agent the way Lauren Tan (@poteto) and Theo Browne (@theo) argue for: one order-of-magnitude target, the command that measures it first, permission to delete and explore, brakes, and prose turned into code. Ten plays with verbatim, dated quotes; ships its with/without eval and results in `eval/`. |
+| [bookai](bookai/) (**private submodule**) | Apply books to real cases: one skill whose router sends each task to a book's references, every idea anchored to a literal quote in that book's canon. Today Christensen's *Competing Against Luck* (Jobs to Be Done) and Shankar and Husain's *Evals for AI Engineers*. Lives in its own private repo, `aintoniodev/bookai`, with an explainer video per book. |
 
 ## Install
 
@@ -53,6 +54,11 @@ npx skills add aintoniodev/autoskilling --skill gamification-playbook
 npx skills add aintoniodev/autoskilling --skill unslop-design
 npx skills add aintoniodev/autoskilling --skill prompt-ambition
 ```
+
+`bookai/` is a git submodule pointing at the private repo `aintoniodev/bookai`
+(the playbooks quote the books at length, so they stay private). Only accounts
+with access can fetch it: `git clone --recurse-submodules`, or
+`git submodule update --init bookai` in an existing clone.
 
 `swarmforge/` is an **Agent Plugin 1.0.0** package (not a plain skill): install it
 with an Agent Plugins compatible client from `swarmforge/plugin.json`, or copy the
