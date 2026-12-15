@@ -1,0 +1,1 @@
+Los ingredientes son las variables; en inglés, features. Tres familias. El tiempo: temperatura de trece ciudades, según cuatro modelos meteorológicos. El calendario: festivos, puentes, Navidad. Y la demanda reciente: ayer, y esta misma mañana. La sorpresa: lo que más pesa son los festivos autonómicos. Sin ellos, el error sube ciento veintinueve megavatios.

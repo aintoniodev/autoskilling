@@ -1,0 +1,1 @@
+¿Cómo sabemos que no nos engañamos? Medimos el error absoluto medio, el MAE, en megavatios. Probamos el sistema sobre cinco años de pasado, mes a mes, sin mirar nunca el futuro: un backtest walk-forward, sin fuga de datos. Y antes del directo, escribimos qué contará como ganar: un prerregistro.
