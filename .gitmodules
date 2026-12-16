@@ -1,3 +1,6 @@
 [submodule "bookai"]
 	path = bookai
 	url = https://github.com/aintoniodev/bookai.git
+[submodule "hormozi"]
+	path = hormozi
+	url = https://github.com/aintoniodev/hormozi.git
