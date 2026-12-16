@@ -33,7 +33,7 @@ document external tools and scripts with enough detail to replicate them.
 | [prompt-ambition](prompt-ambition/) | Write or audit a prompt for a coding agent the way Lauren Tan (@poteto) and Theo Browne (@theo) argue for: one order-of-magnitude target, the command that measures it first, permission to delete and explore, brakes, and prose turned into code. Ten plays with verbatim, dated quotes; ships its with/without eval and results in `eval/`. |
 | [whiteboard-journey](whiteboard-journey/) | Explain a project, its metrics or a technical idea as a narrated hand-drawn whiteboard video: the camera travels one Excalidraw-style board (rough.js, Excalifont) and each shape draws itself on the word that names it, with a glossary term per stop. HyperFrames + local Kokoro voice + whisper word cues; ships the generator and a full 9-stop example. |
 | [bookai](bookai/) (**private submodule**) | Apply books to real cases: one skill whose router sends each task to a book's references, every idea anchored to a literal quote in that book's canon. Today Christensen's *Competing Against Luck* (Jobs to Be Done) and Shankar and Husain's *Evals for AI Engineers*. Lives in its own private repo, `aintoniodev/bookai`, with an explainer video per book. |
-| [hormozi](hormozi/) (**private submodule**) | Alex Hormozi's business playbook ($100M Offers, $100M Leads, $100M Money Models, his 2026 videos): offers, pricing, lead generation, ads, landing pages, sales, money models, retention and launches. The skill lives in `hormozi/skill/hormozi/`, with 50 video digests, primary sources and a skill checker. Lives in its own private repo, `aintoniodev/hormozi`. |
+| [hormozi](hormozi/) | Alex Hormozi's business playbook ($100M Offers, $100M Leads, $100M Money Models, his 2026 videos): offers, pricing, lead generation, ads, landing pages, sales, money models, retention and launches, with the EU/Spain consumer-law checks his tactics need. 16 references and 50 video digests, every claim cited to its video or source; `funnel/` holds the pipeline and checkers that build it. |
 
 ## Install
 
@@ -56,17 +56,13 @@ npx skills add aintoniodev/autoskilling --skill gamification-playbook
 npx skills add aintoniodev/autoskilling --skill unslop-design
 npx skills add aintoniodev/autoskilling --skill prompt-ambition
 npx skills add aintoniodev/autoskilling --skill whiteboard-journey
+npx skills add aintoniodev/autoskilling --skill hormozi
 ```
 
 `bookai/` is a git submodule pointing at the private repo `aintoniodev/bookai`
 (the playbooks quote the books at length, so they stay private). Only accounts
 with access can fetch it: `git clone --recurse-submodules`, or
 `git submodule update --init bookai` in an existing clone.
-
-`hormozi/` is a git submodule pointing at the private repo `aintoniodev/hormozi`
-(it archives its primary sources). Fetch it the same way:
-`git submodule update --init hormozi`. The skill itself is in
-`hormozi/skill/hormozi/`; symlink that folder into your agent's skills directory.
 
 `swarmforge/` is an **Agent Plugin 1.0.0** package (not a plain skill): install it
 with an Agent Plugins compatible client from `swarmforge/plugin.json`, or copy the

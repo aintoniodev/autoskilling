@@ -1,0 +1,6 @@
+raw/
+__pycache__/
+*.vtt
+*.m4a
+*.webm
+*.opus
