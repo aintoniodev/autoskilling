@@ -2,9 +2,10 @@
 name: op-spells
 description: >
   Turn a prompt into an op spell: dig up the terms of art a top researcher in its field would use,
-  grill the user on which to cast and how many, then rewrite the prompt with them; or just teach
-  the terms with definitions. USE WHEN: /op-spells, "op spells", "palabras técnicas", "vocabulario
-  experto", "términos expertos para este prompt", "enséñame las palabras".
+  grill the user on which to cast and how many, then rewrite the prompt with them; teach the terms
+  with definitions; or read a stuck chat and write the message that unblocks it. USE WHEN:
+  /op-spells, "op spells", "palabras técnicas", "vocabulario experto", "términos expertos para este
+  prompt", "enséñame las palabras", "lee este chat", "desbloquea este chat".
 ---
 
 # Op spells
@@ -18,6 +19,7 @@ The prompt is whatever follows the invocation; with nothing, use the user's most
 Pick the mode from the user's words:
 
 - **Teach** when they ask to learn, see, suggest or define the words ("enséñame", "sugiéreme", "qué palabras", `--teach`, `--enseñar`): steps 1, 2, 3a.
+- **Unblock** when they ask to read a chat and improve or unblock it ("lee este chat", "desbloquéalo", "qué le digo", `--unblock`): steps 1u, 2, 3b, 4, with the next message to that chat as the prompt being cast.
 - **Cast** otherwise: steps 1, 2, 3b, 4.
 
 Answer in the user's language; keep each term in its original form (usually English) with the translation beside it when one exists.
@@ -29,6 +31,16 @@ Read the prompt, plus any files or code it points at. Find every **vague word**:
 If the prompt could name more than one problem, list the two or three candidates, each with the term that names it and the sign that would tell it apart, then pick the most likely and say why. In Cast mode, put that pick to the user as the first question of step 3b.
 
 Done when every vague word is listed and the problem has a name.
+
+## 1u. Read the chat
+
+The chat is this conversation, or the thread, transcript or file the user points at. Read all of it, plus the files and results it names, with a subagent when it is long.
+
+Find every **stuck point**: a place where the user's words left the agent guessing, the agent settled on the average answer, the same correction came back twice, a result was reported as done without a check, or the work went in circles. For each, note the user's words verbatim, what the agent did with them, and the concept the user was reaching for without a name.
+
+Rank stuck points by how much of the chat's goal they block. In step 3b, open with one question that lists them (multi-select) and asks which to unblock, before asking how many terms.
+
+Done when every stuck point is listed with its quote, its effect and the unnamed concept, and the chat's current goal is stated in one sentence.
 
 ## 2. Dig for terms
 
@@ -73,7 +85,7 @@ Done when the user has chosen exactly the count they asked for, or explicitly ac
 
 ## 4. Cast
 
-Rewrite the prompt with the chosen terms. Each term enters bound to an observable behaviour, its parameter and its check: "optimistic UI: pressed state on the first frame, rollback with an error if the request fails; show me the failure path".
+Rewrite the prompt with the chosen terms. In Unblock mode the prompt is the next message to that chat: it names what went wrong in one line per chosen stuck point, then asks for the next step with the terms, so it can be pasted as is. Each term enters bound to an observable behaviour, its parameter and its check: "optimistic UI: pressed state on the first frame, rollback with an error if the request fails; show me the failure path".
 
 The rewrite carries content only: terms, parameters, checks. Role-play openers ("act as a world-class expert"), emphasis in capitals, and charms like "empirically" or "make no mistakes" stay only when a concrete check rides with them, because controlled studies show that alone they leave accuracy flat or worse.
 
