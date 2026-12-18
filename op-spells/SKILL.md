@@ -61,14 +61,15 @@ Done when the ranked pool holds every term worth casting, each with a confirmed 
 Only now open the Deep Learning Dictionary, in the local clone described in step 5, on an up-to-date `main` (run `pnpm install` once). It adds Terms the user's agents already share, but it never caps the pool: new terms keep an edge, built into the score.
 
 1. **Retrieve with the draft.** The query is the draft itself, each term's name plus its one-sentence definition, never the user's prompt (*HyDE*, Gao et al. 2022). Write the draft as JSON (`[{"name", "definition"}]`) and run `pnpm neighbors --query-file <file> --k 8`. For each draft term it prints the 8 nearest DLD Terms, with their cosine, `n` (how many Spells list the Term) and `N` (how many Spells exist).
-2. **Revise once, with reasons.** Treat the draft as round 1 and the neighbours as feedback, then revise (*Delphi method*, Dalkey & Helmer 1962). Every DLD Term you add and every draft term you drop gets a one-line reason. A DLD Term enters only if it passes step 2's cut (it changes the build or the check), and it gets a relevance the same way.
-3. **Score and select.** Write the revised pool as JSON (`[{"name", "definition", "relevance", "slug"?}]`, with `slug` set for DLD Terms) and run `pnpm rank --pool-file <file>`. It does two things:
+2. **Retrieve with the user's words.** Write the vague words from step 1 (or the stuck points' quotes from step 1u), verbatim, as `["phrase", ...]` and run `pnpm vague --query-file <file> --k 8`. It is a hybrid search over every Term's `replaces:` and every Spell's `vague`: lexical (accents, plural and gender folded) and multilingual vectors, fused by reciprocal rank fusion. It runs only now, after the draft is closed, so the user's words never steer the blind dig through the DLD. It returns Terms other runs filed under the same words, and the nearest past Spells.
+3. **Revise once, with reasons.** Treat the draft as round 1 and both retrievals as feedback, then revise (*Delphi method*, Dalkey & Helmer 1962). Every DLD Term you add and every draft term you drop gets a one-line reason; say which retrieval (`neighbors` or `vague`) brought each DLD Term. A DLD Term enters only if it passes step 2's cut (it changes the build or the check), and it gets a relevance the same way.
+4. **Score and select.** Write the revised pool as JSON (`[{"name", "definition", "relevance", "slug"?}]`, with `slug` set for DLD Terms) and run `pnpm rank --pool-file <file>`. It does two things:
    - **Scores** each term as `relevance + c·√(ln(N+1)/(1+n))`, the UCB1 bonus (*exploration–exploitation trade-off*, Auer et al. 2002). New terms have `n = 0`. `c` is `√2` by default; the user can pass `--explore <c>` to the skill, and you forward it as `--c`.
    - **Selects** greedily with *maximal marginal relevance* (Carbonell & Goldstein 1998), `λ = 0.7`: each next term maximises `λ·score − (1−λ)·` its highest cosine to the terms already chosen. It flags any pair above 0.9.
 
    The resulting order is the ranked pool for steps 3a and 3b.
 
-Show the user one table: term, origin (`new` or `DLD`), relevance, bonus, score, and the reason for any revision. If the DLD can't be reached or `pnpm` isn't available, say so and keep the step 2 ranking.
+Show the user one table: term, origin (`new`, `DLD·neighbors` or `DLD·vague`), relevance, bonus, score, and the reason for any revision. If the DLD can't be reached or `pnpm` isn't available, say so and keep the step 2 ranking.
 
 Done when the ranked pool is the output of `pnpm rank`, and every term in it is labelled `new` or `DLD` with its scores.
 
