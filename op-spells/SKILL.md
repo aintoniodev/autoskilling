@@ -108,9 +108,9 @@ After the output, in every mode, record the run in the Deep Learning Dictionary 
 3. **Update, don't duplicate.** A Term that already exists matches by slug or by name, case-insensitive. Update it in place:
    - append the new vague words to `replaces:`;
    - add a Check if it has none;
-   - add the source as a Paper if it is new.
+   - add any new source: a research publication as a Paper, anything else (a standard, docs, a book, a well-known system) under `sources:` in `meta.yaml`.
 
-   Leave its definition alone. Only Terms that don't exist yet get written in full.
+   Leave its definition alone. Only Terms that don't exist yet get written in full. Every Term carries the source confirmed in step 2, so it shows on its page on the web.
 4. **Literal.** Copy the user's vague words verbatim into the Spell and into `replaces:`. Never shorten, tidy, merge or translate them. The one exception: the DLD is public, so replace any project, client, product or person name inside a quote with a general noun in brackets.
 5. **Ship.** Run `pnpm embed` and then `pnpm validate`, and open one Candidate PR. The Editor merges it, and `llms.txt` regenerates on deploy. Give the user the PR URL.
 
