@@ -18,9 +18,9 @@ The prompt is whatever follows the invocation; with nothing, use the user's most
 
 Pick the mode from the user's words:
 
-- **Teach** when they ask to learn, see, suggest or define the words ("enséñame", "sugiéreme", "qué palabras", `--teach`, `--enseñar`): steps 1, 2, 3a, 5.
-- **Unblock** when they ask to read a chat and improve or unblock it ("lee este chat", "desbloquéalo", "qué le digo", `--unblock`): steps 1u, 2, 3b, 4, 5, with the next message to that chat as the prompt being cast.
-- **Cast** otherwise: steps 1, 2, 3b, 4, 5.
+- **Teach** when they ask to learn, see, suggest or define the words ("enséñame", "sugiéreme", "qué palabras", `--teach`, `--enseñar`): steps 1, 2, 2b, 3a, 5.
+- **Unblock** when they ask to read a chat and improve or unblock it ("lee este chat", "desbloquéalo", "qué le digo", `--unblock`): steps 1u, 2, 2b, 3b, 4, 5, with the next message to that chat as the prompt being cast.
+- **Cast** otherwise: steps 1, 2, 2b, 3b, 4, 5.
 
 Answer in the user's language; keep each term in its original form (usually English) with the translation beside it when one exists.
 
@@ -44,7 +44,7 @@ Done when every stuck point is listed with its quote, its effect and the unnamed
 
 ## 2. Dig for terms
 
-Go to the depth of the field's research frontier: the words in its papers, standards, postmortems and canonical books, past the vocabulary a working practitioner already has. Then borrow from 2 or 3 **neighboring fields** that solved the same shape of problem under other names (game feel for UI latency, distributed systems for sync, epidemiology for funnels), and say where each analogy breaks.
+Dig **blind**: no DLD Term, `llms.txt` or `terms.json` enters the context during this step, because whatever you see first anchors what you look for next (*anchoring*, Tversky & Kahneman 1974). Go to the depth of the field's research frontier: the words in its papers, standards, postmortems and canonical books, past the vocabulary a working practitioner already has. Then borrow from 2 or 3 **neighboring fields** that solved the same shape of problem under other names (game feel for UI latency, distributed systems for sync, epidemiology for funnels), and say where each analogy breaks.
 
 Rank candidates by how much each would change what gets built or how it gets checked. Cut **decoration**: any term that leaves the build and the check unchanged.
 
@@ -52,7 +52,25 @@ Verify every term you keep: confirm it with a real source (paper, spec, well-kno
 
 For each survivor, prepare: definition in one plain sentence, the vague word it replaces, the behaviour and parameter it would add to the prompt, its check (the test, measurement or observable that makes it an acceptance criterion), and its source.
 
-Done when the ranked pool holds every term worth casting, each with a confirmed source and a check.
+Give each survivor a **relevance** in [0, 1]: how much it changes the build or the check.
+
+Done when the ranked pool holds every term worth casting, each with a confirmed source, a check and a relevance, and the pool is written out in full as the **draft**: the record of what you found before looking at the DLD.
+
+## 2b. Feed from the DLD
+
+Only now open the Deep Learning Dictionary, in the local clone described in step 5, on an up-to-date `main` (run `pnpm install` once). It adds Terms the user's agents already share, but it never caps the pool: new terms keep an edge, built into the score.
+
+1. **Retrieve with the draft.** The query is the draft itself, each term's name plus its one-sentence definition, never the user's prompt (*HyDE*, Gao et al. 2022). Write the draft as JSON (`[{"name", "definition"}]`) and run `pnpm neighbors --query-file <file> --k 8`. For each draft term it prints the 8 nearest DLD Terms, with their cosine, `n` (how many Spells list the Term) and `N` (how many Spells exist).
+2. **Revise once, with reasons.** Treat the draft as round 1 and the neighbours as feedback, then revise (*Delphi method*, Dalkey & Helmer 1962). Every DLD Term you add and every draft term you drop gets a one-line reason. A DLD Term enters only if it passes step 2's cut (it changes the build or the check), and it gets a relevance the same way.
+3. **Score and select.** Write the revised pool as JSON (`[{"name", "definition", "relevance", "slug"?}]`, with `slug` set for DLD Terms) and run `pnpm rank --pool-file <file>`. It does two things:
+   - **Scores** each term as `relevance + c·√(ln(N+1)/(1+n))`, the UCB1 bonus (*exploration–exploitation trade-off*, Auer et al. 2002). New terms have `n = 0`. `c` is `√2` by default; the user can pass `--explore <c>` to the skill, and you forward it as `--c`.
+   - **Selects** greedily with *maximal marginal relevance* (Carbonell & Goldstein 1998), `λ = 0.7`: each next term maximises `λ·score − (1−λ)·` its highest cosine to the terms already chosen. It flags any pair above 0.9.
+
+   The resulting order is the ranked pool for steps 3a and 3b.
+
+Show the user one table: term, origin (`new` or `DLD`), relevance, bonus, score, and the reason for any revision. If the DLD can't be reached or `pnpm` isn't available, say so and keep the step 2 ranking.
+
+Done when the ranked pool is the output of `pnpm rank`, and every term in it is labelled `new` or `DLD` with its scores.
 
 ## Asking
 
@@ -97,7 +115,7 @@ Output, in order:
 
 ## 5. Record in the DLD
 
-After the output, in every mode, record the run in the Deep Learning Dictionary ([`aintoniodev/dld`](https://github.com/aintoniodev/dld)). Its `/llms.txt` is the vocabulary the user's agents share. Recording only writes. Never read the DLD or its `llms.txt` to choose, rank or define terms: step 2 always digs from the sources. Open the DLD only here, so that no term gets written twice.
+After the output, in every mode, record the run in the Deep Learning Dictionary ([`aintoniodev/dld`](https://github.com/aintoniodev/dld)). Its `/llms.txt` is the vocabulary the user's agents share. Step 2b is the only place where the DLD feeds the run; here the run feeds the DLD.
 
 1. **Checkout.** Use a local clone of `aintoniodev/dld` if there is one (match `git remote -v`); otherwise clone it into a temp directory. Branch from an up-to-date `main`.
 2. **Draft.** Follow the repo's `.agents/skills/add-spell/SKILL.md` and `docs/style-guide.md`. Each run becomes one Spell:
@@ -112,7 +130,7 @@ After the output, in every mode, record the run in the Deep Learning Dictionary 
 
    Leave its definition alone. Only Terms that don't exist yet get written in full. Every Term carries the source confirmed in step 2, so it shows on its page on the web.
 4. **Literal.** Copy the user's vague words verbatim into the Spell and into `replaces:`. Never shorten, tidy, merge or translate them. The one exception: the DLD is public, so replace any project, client, product or person name inside a quote with a general noun in brackets.
-5. **Ship.** Run `pnpm embed` and then `pnpm validate`, and open one Candidate PR. The Editor merges it, and `llms.txt` regenerates on deploy. Give the user the PR URL.
+5. **Ship.** Run `pnpm embed`, `pnpm validate` and `pnpm concentration`, then open one Candidate PR. `pnpm concentration` prints the share of all casts that goes to the 10% most-cast Terms (*popularity bias*, Abdollahpouri et al. 2019). Put that share in the PR body, and flag the PR when it is above 50%. The Editor merges it, and `llms.txt` regenerates on deploy. Give the user the PR URL.
 
 Skip this step only when the user says not to record the run, or the DLD can't be reached. In that case, say so and put the Spell draft in the reply.
 
