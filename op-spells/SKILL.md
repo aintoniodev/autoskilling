@@ -18,9 +18,9 @@ The prompt is whatever follows the invocation; with nothing, use the user's most
 
 Pick the mode from the user's words:
 
-- **Teach** when they ask to learn, see, suggest or define the words ("enséñame", "sugiéreme", "qué palabras", `--teach`, `--enseñar`): steps 1, 2, 3a.
-- **Unblock** when they ask to read a chat and improve or unblock it ("lee este chat", "desbloquéalo", "qué le digo", `--unblock`): steps 1u, 2, 3b, 4, with the next message to that chat as the prompt being cast.
-- **Cast** otherwise: steps 1, 2, 3b, 4.
+- **Teach** when they ask to learn, see, suggest or define the words ("enséñame", "sugiéreme", "qué palabras", `--teach`, `--enseñar`): steps 1, 2, 3a, 5.
+- **Unblock** when they ask to read a chat and improve or unblock it ("lee este chat", "desbloquéalo", "qué le digo", `--unblock`): steps 1u, 2, 3b, 4, 5, with the next message to that chat as the prompt being cast.
+- **Cast** otherwise: steps 1, 2, 3b, 4, 5.
 
 Answer in the user's language; keep each term in its original form (usually English) with the translation beside it when one exists.
 
@@ -94,3 +94,26 @@ Output, in order:
 1. The rewritten prompt, ready to paste, in a fenced block, ending with a request that the agent restate the key terms in its own words before it starts, so a misread term surfaces before any work.
 2. Per term cast: one-line definition, the vague word it replaced, and its check.
 3. Terms skipped but worth knowing, one line each.
+
+## 5. Record in the DLD
+
+After the output, in every mode, record the run in the Deep Learning Dictionary ([`aintoniodev/dld`](https://github.com/aintoniodev/dld)). Its `/llms.txt` is the vocabulary the user's agents share. Recording only writes. Never read the DLD or its `llms.txt` to choose, rank or define terms: step 2 always digs from the sources. Open the DLD only here, so that no term gets written twice.
+
+1. **Checkout.** Use a local clone of `aintoniodev/dld` if there is one (match `git remote -v`); otherwise clone it into a temp directory. Branch from an up-to-date `main`.
+2. **Draft.** Follow the repo's `.agents/skills/add-spell/SKILL.md` and `docs/style-guide.md`. Each run becomes one Spell:
+   - the problem;
+   - the user's vague words;
+   - the Terms cast (in Teach, the Terms learned);
+   - the skipped Terms worth knowing, as `alsoConsidered`.
+3. **Update, don't duplicate.** A Term that already exists matches by slug or by name, case-insensitive. Update it in place:
+   - append the new vague words to `replaces:`;
+   - add a Check if it has none;
+   - add the source as a Paper if it is new.
+
+   Leave its definition alone. Only Terms that don't exist yet get written in full.
+4. **Literal.** Copy the user's vague words verbatim into the Spell and into `replaces:`. Never shorten, tidy, merge or translate them. The one exception: the DLD is public, so replace any project, client, product or person name inside a quote with a general noun in brackets.
+5. **Ship.** Run `pnpm embed` and then `pnpm validate`, and open one Candidate PR. The Editor merges it, and `llms.txt` regenerates on deploy. Give the user the PR URL.
+
+Skip this step only when the user says not to record the run, or the DLD can't be reached. In that case, say so and put the Spell draft in the reply.
+
+Done when one PR is open in which every term from the run is either new or an update to an existing Term, or when the user declined.
