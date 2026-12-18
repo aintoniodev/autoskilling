@@ -38,7 +38,7 @@ The chat is this conversation, or the thread, transcript or file the user points
 
 Find every **stuck point**: a place where the user's words left the agent guessing, the agent settled on the average answer, the same correction came back twice, a result was reported as done without a check, or the work went in circles. For each, note the user's words verbatim, what the agent did with them, and the concept the user was reaching for without a name.
 
-Rank stuck points by how much of the chat's goal they block. In step 3b, open with one question that lists them (multi-select) and asks which to unblock, before asking how many terms.
+Rank stuck points by how much of the chat's goal they block. In step 3b, open with one question that lists them (multi-select) and asks which to unblock, before asking how many terms. When the user answers with the goal itself instead of stuck points ("improve the metrics"), take the goal as the thing to unblock and dig terms for reaching it.
 
 Done when every stuck point is listed with its quote, its effect and the unnamed concept, and the chat's current goal is stated in one sentence.
 
@@ -98,7 +98,7 @@ Rounds:
 
 1. **How many.** Ask how many terms to cast. Offer counts that fit the pool (e.g. 3, 5, 8, every term that changes the build), and say in the descriptions what each costs: fewer terms keep the prompt tight and make it clear which one worked; more terms cover more of the problem. Recommend the count that covers the problem's distinct parts.
 2. **Which.** Walk the pool in rank order, one question per term: "Cast *coyote time*?", with options such as cast as prepared, cast with a different parameter, skip. Group up to 4 terms per call. Stop when the chosen count is reached or the pool runs out; when the user skips enough that the count can't be met, say so and ask whether to dig a neighboring field for more.
-3. **Tune.** Follow up on any parameter or check the user wants to change, and on any term two chosen spells contradict.
+3. **Tune.** Follow up on any parameter or check the user wants to change, and on any term two chosen spells contradict. When the goal itself has no number ("better", "10x", "our target"), ask for one, offering targets grounded in the current measurement and the field's thresholds.
 
 Done when the user has chosen exactly the count they asked for, or explicitly accepted fewer, and every chosen term has a settled parameter and check.
 
