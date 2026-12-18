@@ -28,7 +28,6 @@ document external tools and scripts with enough detail to replicate them.
 | [deepify](deepify/) | Research an idea or optimization to the best answer, with effort sized to the question: one lead and capped parallel workers, verbatim quotes checked against the raw page or code line, an audit of the code that computes the metric, critics on the shortlist and the experiment plan, then pre-registered experiments and a tuning loop. Model-agnostic. |
 | [gamification-playbook](gamification-playbook/) | Design a workplace incentive or gamification programme that people notice and that lasts after prizes stop: seven evidence-graded rules, tested against no-skill baselines on held-out scenarios. |
 | [unslop-design](unslop-design/) | Design, redesign, or surgically unslop web interfaces, apps, dashboards, and charts. Merges composition-first build craft with scope-preserving audit/plan modes and bounded rendered verification; validated across 53 clean-room runs (`$deepify`). See its CREDITS.md. |
-| [file-pr](skills/file-pr/) | File a concise PR: check for an existing one, review the diff, follow title conventions, and write the body as one problem sentence + Summary (a visual) / Evidence (before → after) / Merge Danger (door + blast radius). Merges T3's `file-pr` and Matt Pocock's `pr`; see its CREDITS.md. |
 | [two-screen-presenter](two-screen-presenter/) | Run a live demo, training or handover from private notes on one screen while the shared screen shows one step at a time. One local HTML file, no server: talking points, copy buttons for commands with their real output, a clock against the agenda, a decisions checklist, and a checker that proves no note leaks to the shared screen. |
 | [prompt-ambition](prompt-ambition/) | Write or audit a prompt for a coding agent the way Lauren Tan (@poteto) and Theo Browne (@theo) argue for: one order-of-magnitude target, the command that measures it first, permission to delete and explore, brakes, and prose turned into code. Ten plays with verbatim, dated quotes; ships its with/without eval and results in `eval/`. |
 | [whiteboard-journey](whiteboard-journey/) | Explain a project, its metrics or a technical idea as a narrated hand-drawn whiteboard video: the camera travels one Excalidraw-style board (rough.js, Excalifont) and each shape draws itself on the word that names it, with a glossary term per stop. HyperFrames + local Kokoro voice + whisper word cues; ships the generator and a full 9-stop example. |
@@ -50,7 +49,6 @@ npx skills add aintoniodev/autoskilling --skill fusion-models
 npx skills add aintoniodev/autoskilling --skill escritura-b2b-es
 npx skills add aintoniodev/autoskilling --skill organic-os
 npx skills add aintoniodev/autoskilling --skill delegate
-npx skills add aintoniodev/autoskilling --skill file-pr
 npx skills add aintoniodev/autoskilling --skill two-screen-presenter
 npx skills add aintoniodev/autoskilling --skill deepify
 npx skills add aintoniodev/autoskilling --skill gamification-playbook
