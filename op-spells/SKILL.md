@@ -1,11 +1,6 @@
 ---
 name: op-spells
-description: >
-  Turn a prompt into an op spell: dig up the terms of art a top researcher in its field would use,
-  grill the user on which to cast and how many, then rewrite the prompt with them; teach the terms
-  with definitions; or read a stuck chat and write the message that unblocks it. USE WHEN:
-  /op-spells, "op spells", "palabras técnicas", "vocabulario experto", "términos expertos para este
-  prompt", "enséñame las palabras", "lee este chat", "desbloquea este chat".
+description: "Playbook for turning vague words into expert terms of art, each with a confirmed source and a check. Trigger this if the task is to rewrite a prompt in the precise vocabulary of its field, learn and define the terms an expert would use for a problem, or read a stuck chat and write the message that unblocks it, or if the user says 'op spells', 'palabras técnicas', 'vocabulario experto', 'términos expertos', 'enséñame las palabras', 'lee este chat' or 'desbloquea este chat'. Not for fixing a prompt's grammar, tone or length, looking up a single definition, or doing the work the prompt describes."
 ---
 
 # Op spells
