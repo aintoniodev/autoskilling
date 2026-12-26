@@ -11,7 +11,7 @@ Read [`references/theo-prompts.md`](references/theo-prompts.md) before drafting 
 
 ## 1. Pick the path
 
-If the user has not chosen a path, offer both concisely:
+If the user has not chosen a path, ask using the host's structured-question tool (e.g. `ask_question` / `AskUserQuestion`) when available; otherwise offer both concisely in text:
 
 - **Adapt** one of Theo's 10 canonical prompts from [`references/theo-prompts.md`](references/theo-prompts.md) to the user's repo or workflow (list them by number and short name).
 - **New topic** in Theo's style on any domain (engineering, product, business, research, content, ops).
